@@ -52,7 +52,7 @@ Move straight to the next array, `strLRNames[]` then name your lr whatever you w
 ```c#
 ...
 	"Sniper!",
-	"Warday" // Same as the previous action we've done, only this time its a string and not an integer
+	->"Warday" // Same as the previous action we've done, only this time its a string and not an integer
 ```
 
 The next function is `ManageDownloads()` which precaches and adds files to be downloaded for us. Since Warday has a sound with it, let's use our very useful stock function and 'Prepare' it.
@@ -64,14 +64,14 @@ The next function is `ManageDownloads()` which precaches and adds files to be do
 
 Below that is `LRMapStartVariables()` which will turn all of the numbers in the  `arrLRs[]` array to zero, resetting our LR choose count to 0 when the map starts. Since it uses LRMAX, we can ignore this.
 
-The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu()`.
+The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu()` IF and only if we want to change the maximum times that the last request can be chosen for the map.
 ```cpp
 ...
         for (int i = 0; i < sizeof(strLRNames); i++) // We loop through our entirety of LRs. < 'sizeof(strLRNames)` is equal to LRMAX, it's just another way of showing it
 	{ // This is just in case you don't want your LR to be the default '5' maximum picks per map
 		iMax = LR_DEFAULT;	// LR_DEFAULT is defined as 5
-		// if (i == Warday)	// Do something like this
-			// iMax = 3;*/
+		->if (i == Warday)	// Do something like this
+			->iMax = 3;*/
 		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], arrLRS[i], iMax); // Our iMax would be 3, placing that number as the max when seen on the LR menu
 		Format(strID, sizeof(strID), "%i", i+1);	// Random LR is 0 within the menu, so we have to move everything in our LR enum up 1 integer to account for it. Don't touch this
 		menu.AddItem(strID, strName);
@@ -82,7 +82,7 @@ The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu
 The next function is `OnLRActivate()` which obviously happens when the round starts but has every living client contained in it. We're introduced to a `switch` statement which only "fires" code when that certain LR integer is active for the next round. Our LR integer is 11, which is also Warday, keeping the enum handy. Add the "case" below all of the other cases for organization, but keep it above "default" statement always.
 ```cpp
 ...
-		case Warday:ResetPlayer(client); // ResetPlayer() is a function that treats a player as if they hit a resupply locker and also sets their health to full
+		->case Warday:ResetPlayer(client); // ResetPlayer() is a function that treats a player as if they hit a resupply locker and also sets their health to full
 		default: {	} // Default is blank which fires no code, so if you don't need this function for your LR, skip the function in its entirety
 ...
 ```
@@ -90,7 +90,7 @@ The next function is `OnLRActivate()` which obviously happens when the round sta
 Now we're going to go through the function that fires on round start again. This time there are no players so we don't do the set the same global or gamemode "property" a bunch of times for every player in the loop. We do another `switch` statement and we'll continue to do so for almost all of the remaining functions.
 ```cpp
 ...
-                case Warday:
+                ->case Warday:
 		{
 			gamemode.bIsWarday = true; // bIsWarday; self-explanatory. Certain gamemode aspects correspond to the variable such as specific weapon stats and teleportation to Warday locations so we want to set this as 'true'
 			gamemode.bIsWardenLocked = true; // bIsWardenLocked; self-explanatory again. We don't want people to be warden while everyone is killing each other right?
@@ -107,7 +107,7 @@ The next function that we need is `ManageCells()` which is our door functionalit
                         case FreedayAll, // You can have your case stretch over multiple lines with multiple LRs doing the same thing. Like shown.
 			TinyRound, 
 			HHHDay, 
-			Warday
+			->Warday
 			:gamemode.DoorHandler(OPEN);
 		default: {	}
 ...
@@ -118,21 +118,21 @@ Now we get to skip a bunch more functions, unless you want to do something with 
 Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your screen. We need to make it show up as our LR name.
 ```cpp
 ...
-		case Warday:Format(strHudName, sizeof(strHudName), "Warday"); // If you don't want a HUD text, skip the function. The HUD will be blank
+		->case Warday:Format(strHudName, sizeof(strHudName), "Warday"); // If you don't want a HUD text, skip the function. The HUD will be blank
 		default: {	}
 ...
 ```
 
 The last part of our LR creation IF you're simply following along is the "Menu Handler" which controls what happens when someone picks the last request from the !givelr menu. Do the following:
 ```c
-				case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
+				->case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
 				{
 					if (!CheckSet(client, arrLRS[Warday], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier
 						return; // 'return' so we don't fire the code below this
 					CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to do a {default}Warday{tan}.", client); // Now we print to everyone's chat box what LR they have selected
 					gamemode.iLRPresetType = Warday; // Set the preset number to Warday. Then when the round resets, the 'gamemode.iLRType' which we've been switching so often will become Warday, allowing us to fire all of those functions.
 					arrLRS[Warday]++; // ++ (+1) to the array count
-					return; // Then return
+					return; // Then return and delete the menu
 				}
 ```
 

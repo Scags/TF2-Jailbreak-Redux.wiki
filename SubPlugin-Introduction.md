@@ -41,7 +41,7 @@ Next, create a function called `OnAllPluginsLoaded()` and register your sub-plug
 public void OnAllPluginsLoaded()
 {
 	TF2JailRedux_RegisterPlugin("LRModule_VSH");
-	CheckJBHooks();	// Not needed but do this to make sure that you are hooked!
+	CheckJBHooks();	// We need to make sure that we're hooked properly
 }
 ```
 
@@ -59,18 +59,10 @@ public void CheckJBHooks()
 		LogError("Error Loading OnLRRoundEnd Forwards for JB VSH Sub-Plugin!");
 	if (!JB_HookEx(OnManageRoundEnd, fwdOnManageRoundEnd))
 		LogError("Error Loading OnManageRoundEnd Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnWeaponsKilled, fwdOnWeaponsKilled))
-		LogError("Error Loading OnWeaponsKilled Forwards for JB VSH Sub-Plugin!");
 	//if (!JB_HookEx(OnWardenGet, fwdOnWardenGet))
 		//LogError("Error Loading OnWardenGet Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnRedTouchBlue, fwdOnRedTouchBlue))
-		//LogError("Error Loading OnRedTouchBlue Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnBlueTouchRed, fwdOnBlueTouchRed))
-		//LogError("Error Loading OnBlueTouchRed Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnFFTimer, fwdOnFFTimer))
-		//LogError("Error Loading OnFFTimer Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnWeaponStatus, fwdOnWeaponStatus))
-		//LogError("Error Loading OnWeaponStatus Forwards for JB VSH Sub-Plugin!");
+	//if (!JB_HookEx(OnClientTouch, fwdOnClientTouch))
+		//LogError("Error Loading OnClientTouch Forwards for JB VSH Sub-Plugin!");
 	if (!JB_HookEx(OnRedThink, fwdOnRedThink))
 		LogError("Error Loading OnRedThink Forwards for JB VSH Sub-Plugin!");
 	//if (!JB_HookEx(OnBlueNotWardenThink, fwdOnBlueNotWardenThink))
@@ -104,8 +96,8 @@ The last step in the sub-plugin is easy, we just do what we would normally do wi
 
 ```c#
 public void fwdOnLRRoundActivate(const JBPlayer player)
-{ // OUR gamemode.iLRType IS 19! IF WE DON'T ADD THIS CHECK THEN THESE FUNCTIONS WILL ALWAYS FIRE WHEN THE FORWARD IS CALLED!!
-	if (!bEnabled.BoolValue || JBGameMode_GetProperty("iLRType") != 19)
+{ // OUR gamemode.iLRType IS 13! IF WE DON'T ADD THIS CHECK THEN THESE FUNCTIONS WILL ALWAYS FIRE WHEN THE FORWARD IS CALLED!!
+	if (!bEnabled.BoolValue || JBGameMode_GetProperty("iLRType") != 13)
 		return;
 ...
 ```
@@ -126,20 +118,14 @@ enum /** LRs **/
 	FreedayAll = 4,
 	GuardMelee = 5,
 	HHHDay = 6,
-	RapidRocket = 7,
-	TinyRound = 8,
-	HotPrisoner = 9,
-	Gravity = 10,
-	RandomKill = 11,
-	CrazyBoi = 12,
-	PresWarden = 13,
-	Warday = 14,
-	PimpDay = 15,
-	TankWarday = 16,
-	SmellyWarden = 17,
-	ClassWars = 18,
-	->VSH = 19			// DO NOT SET ANY NEW LRS UNDER THESE NUMBERS UNLESS YOU DISABLE OR ADJUST THE SUB PLUGIN!
-	//PH = 20,			// THEY WILL OVERLAP!
+	TinyRound = 7,
+	HotPrisoner = 8,
+	Gravity = 9,
+	RandomKill = 10,
+	Warday = 11,
+	ClassWars = 12,
+	->VSH = 13			// DO NOT SET ANY NEW LRS UNDER THESE NUMBERS UNLESS YOU DISABLE OR ADJUST THE SUB PLUGIN!
+	//PH = 14,			// THEY WILL OVERLAP!
 };
 ```
 
@@ -172,6 +158,7 @@ Unless you skipped anything that is called in the other jailhandler functions su
 		case ClassWars:Format(strHudName, sizeof(strHudName), "Class Warfare");
 		->case VSH:Format(strHudName, sizeof(strHudName), "Versus Saxton Hale");
 		default: {	}
+...
 ```
 
 Now the HUD that is shown on the round of our custom LR will show it's name.
@@ -180,14 +167,15 @@ Lastly we need to move to our menu, `ListLRsMenu` and the LR to the proper case 
 
 ```c#
 				case (VSH+1): // Enum value is 19, menu value is 20
-				{
-					if (!CheckSet(base.index, arrLRS[VSH], 5)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
+				{ // LR_DEFAULT is 5
+					if (!CheckSet(base.index, arrLRS[VSH], LR_DEFAULT)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
 						return;
 					CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to have a round of {default}Versus Saxton Hale{tan}.", base.index);
 					gamemode.iLRPresetType = VSH;
 					arrLRS[VSH]++; // Add 1 to our LR array count
 					return;
 				}
+...
 ```
 Compile, upload both plugins, and then you're done.
 

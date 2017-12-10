@@ -71,7 +71,7 @@ The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu
 	{ // This is just in case you don't want your LR to be the default '5' maximum picks per map
 		iMax = LR_DEFAULT;	// LR_DEFAULT is defined as 5
 		->if (i == Warday)	// Do something like this
-			->iMax = 3;*/
+			->iMax = 3;
 		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], arrLRS[i], iMax); // Our iMax would be 3, placing that number as the max when seen on the LR menu
 		Format(strID, sizeof(strID), "%i", i+1);	// Random LR is 0 within the menu, so we have to move everything in our LR enum up 1 integer to account for it. Don't touch this
 		menu.AddItem(strID, strName);

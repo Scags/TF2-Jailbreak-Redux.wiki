@@ -104,14 +104,11 @@ native void JBGameMode_ManageCells(const eDoorsMode status);
 
 OnLRRoundActivate,
 OnLRRoundEnd,
-OnWeaponsKilled,
 OnWardenGet,
-OnWeaponStatus,
 OnRedThink,
 OnBlueNotWardenThink,
 OnAllBlueThink,
-OnWardenThink,
-OnPlayerSpawned
+OnWardenThink
 ```c#
 function void (const JBPlayer Player);
 ```
@@ -121,8 +118,7 @@ OnPlayerSpawned
 function void (const JBPlayer Player, Event event);
 ```
 
-OnBlueTouchRed,
-OnRedTouchBlue,
+OnClientTouch,
 OnPlayerJarated,
 OnUberDeployed
 ```c#
@@ -140,8 +136,7 @@ OnPlayerAirblasted
 function void (const JBPlayer Attacker, const JBPlayer Victim, Event event);
 ```
 
-OnManageRoundStart,
-OnFFTimer
+OnManageRoundStart
 ```c#
 function void ();
 ```

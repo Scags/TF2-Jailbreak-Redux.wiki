@@ -2,7 +2,7 @@ This page is for people with very little SourcePawn experience. If you know what
 
 Let's say you have a grand idea for a last request, but you aren't exactly sure how the TF2JR LR building works. Here are step-by-step tutorial as to how you can make your very own custom LR! You'll be guided with an arrow '->' so don't put that in your code.
 
-We're going to use multiple last requests as examples to help us craft our last requests. In the first case, let's use 'Warday', a minigame that has been built into the plugin.
+We're going to use 'Warday', a minigame that has been built into the plugin, to use as an example to help us.
 
 All last request structure is in jailhandler.sp, so let's go there.
 
@@ -79,6 +79,36 @@ The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu
 ...
 ```
 
+Next we need to add a small description of our LR to the "!listlrs" command. This is under `AddLRToPanel()`.
+```c
+...
+	panel.DrawItem("Sniper- A hired gun to take out some folks");
+	->panel.DrawItem("Warday- Team Deathmatch"); // listlr is a panel instead of a menu, so it's a different function
+...
+```
+
+Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your screen. We need to make it show up as our LR name.
+```cpp
+...
+		->case Warday:Format(strHudName, sizeof(strHudName), "Warday"); // If you don't want a HUD text, skip the function. The HUD will be blank
+		default: {	}
+...
+```
+
+The next part of our LR creation is the "Menu Handler" which controls what happens when someone picks the last request from the !givelr menu. Do the following:
+```c
+				->case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
+				{
+					if (!CheckSet(client, arrLRS[Warday], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier
+						return; // If it;s above the max, 'return' so we don't fire the code below this
+					CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to do a {default}Warday{tan}.", client); // Now we print to everyone's chat box what LR they have selected
+					gamemode.iLRPresetType = Warday; // Set the preset number to Warday. Then when the round resets, the 'gamemode.iLRType' which we've been switching so often will become Warday, allowing us to fire all of those functions.
+					arrLRS[Warday]++; // ++ (+1) to the array count
+					return; // Then return and delete the menu
+				}
+```
+
+
 The next function is `OnLRActivate()` which obviously happens when the round starts but has every living client contained in it. We're introduced to a `switch` statement which only "fires" code when that certain LR integer is active for the next round. Our LR integer is 11, which is also Warday, keeping the enum handy. Add the "case" below all of the other cases for organization, but keep it above "default" statement always.
 ```cpp
 ...
@@ -113,123 +143,5 @@ The next function that we need is `ManageCells()` which is our door functionalit
 ...
 ```
 
-Now we get to skip a bunch more functions, unless you want to do something with them. `KillWeapons()`, `ManageWarden()`, `ManageRedTouchBlue()`, `ManageFFTimer()`, `ManageWeaponStatus()`, `TF2_OnConditionAdded()`, `TF2_OnConditionRemoved()`, `ManageRedThink()`, `ManageAllBlueThink()`, `ManageBlueNotWardenThink()`, and finally `ManageWardenThink()`.
-
-Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your screen. We need to make it show up as our LR name.
-```cpp
-...
-		->case Warday:Format(strHudName, sizeof(strHudName), "Warday"); // If you don't want a HUD text, skip the function. The HUD will be blank
-		default: {	}
-...
-```
-
-The last part of our LR creation IF you're simply following along is the "Menu Handler" which controls what happens when someone picks the last request from the !givelr menu. Do the following:
-```c
-				->case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
-				{
-					if (!CheckSet(client, arrLRS[Warday], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier
-						return; // 'return' so we don't fire the code below this
-					CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to do a {default}Warday{tan}.", client); // Now we print to everyone's chat box what LR they have selected
-					gamemode.iLRPresetType = Warday; // Set the preset number to Warday. Then when the round resets, the 'gamemode.iLRType' which we've been switching so often will become Warday, allowing us to fire all of those functions.
-					arrLRS[Warday]++; // ++ (+1) to the array count
-					return; // Then return and delete the menu
-				}
-```
-
-There is our first last request, completed in full. If you think that you comprehend exactly how this works, don't wait to get started. If not, there is another example we can try. We're going to go with a more RNG based LR, "Sniper!".
-
-Now we're going to do the same thing as above, and add it to the enum (as "RandomKill") and arrays. Sniper! uses the same sound as the Suicide LR, and it's already prepared. We'll use that sound in a special way later.
-
-Let's get started by moving down to `ManageRoundStart()` and apply one of the more useful stock functions we have in our arsenal.
-```cpp
-...
-		case RandomKill:
-		{
-			CPrintToChatAll("{tan}Look out! Sniper!"); // Print our starting message to all players
-			int rand = Client_GetRandom(CLIENTFILTER_ALIVE); // SMLib stock, finds a random living player
-			ForcePlayerSuicide(rand);	// Now let's smoke him. No fun allowed for that guy
-			int iTimer = gamemode.iRoundCount; // Now here is where things get complicated. We're about to set a timer, but we can't let the timer end and fire next round. 
-                        // Therefore we need to set an integer as the 'iRoundCount', which goes up one number after the round ends
-        /** Props to Nergal! again
-         * Wrapper function for easily setting up non-repeating timers
-         *
-         * @param func			Function pointer to call desired function when time elapses
-         * @param thinktime		time in seconds when timer function will be called
-         * @param param1		1st param for the call back function
-         * @param param2		2nd param for the call back function
-         *
-         * @noreturn
-         */
-
-        /*
-        If you need to use this and your function uses 3 parameters, modify it if necessary.
-        BUG/GLITCH: For some strange reason, SetPawnTimer doesn't work when u attempt to callback stock functions, interesting...
-        */
-			SetPawnTimer(RandSniper, GetRandomFloat(30.0, 60.0), iTimer); // 'RandSniper' is our function, our time between firing the function is a random 'float' between 30 seconds and 60 seconds
-                        // Lastly we need to carry over our iRoundCount to check it when the function fires
-		}
-...
-```
-
-It would be wise to keep functions out of jailhandler to avoid cluttering the file with a bunch of functions. RandSniper is in TF2Jail_Redux.sp, so let's go there and work out our function.
-```cpp
-public void RandSniper(const int iTimer) // There's iTimer again. 'const' prevents the number from being changed within the function
-// You don't have to do that, it's just a habit for me
-{ // Our stagnant number has been carried over from when we started the timer
-	if (iTimer != gamemode.iRoundCount) // If iTimer isn't the same number as the iRoundCount, kill the function
-		return;
-		
-	int rand = Client_GetRandom(CLIENTFILTER_ALIVE | CLIENTFILTER_NOBOTS);
-        // Finding another random client, the nobots filter isn't necessary but it's another one you can use
-	ForcePlayerSuicide(rand); // Same thing as before, but a little something extra
-	if (IsPlayerAlive(rand)) // Players that magically survived will still die
-		SDKHooks_TakeDamage(rand, 0, 0, 9001.0, DMG_DIRECT, _, _, _);
-	// We set the timer again to repeat what we've just done in a different random float
-	SetPawnTimer(RandSniper, GetRandomFloat(30.0, 60.0), gamemode.iRoundCount); // Another way to present the function
-        // iRoundCount is already an integer, so we don't have to set it to another
-}
-```
-Now we technically have a repeating timer, but it's always a different float between 30 and 60. A great function to use, but we're not done with our LR.
-
-Move back into jailhandler and let's finish customizing such a silly last request. Move to `ManageOnRoundEnd()`.
-```cpp
-...
-                // We're just gonna do it again, but meme and kill everyone
-		case RandomKill:SetPawnTimer(EndRandSniper, GetRandomFloat(0.1, 0.3), gamemode.iRoundCount);
-		default: {	}
-...
-```
-
-Back to TF2Jail_Redux.sp.
-```cpp
-public void EndRandSniper(const int iTimer)
-{ // Look familiar?
-	if (iTimer != gamemode.iRoundCount)
-		return;
-
-	int rand = Client_GetRandom(CLIENTFILTER_ALIVE | CLIENTFILTER_NOBOTS);
-
-	ForcePlayerSuicide(rand);
-	if (IsPlayerAlive(rand))
-		SDKHooks_TakeDamage(rand, 0, 0, 9001.0, DMG_DIRECT, _, _, _);
-	
-	SetPawnTimer(EndRandSniper, GetRandomFloat(0.1, 0.3), gamemode.iRoundCount); // Very familiar isn't it?
-}
-```
-
-Meme is done, let's finish up this sucker. Move to `ManagePlayerDeath()`.
-```cpp
-...
-		case RandomKill:
-		{ // !attacker means the attacker is false, or 0
-			if (!attacker) // 0 means that no client (or world) killed the player
-                        {
-				event.SetString("weapon", "sniperrifle"); // We set our weapon as a sniper rifle for obvious reasons
-                                EmitSoundToAll(SuicideSound); // Now we get to display our sound to everyone
-                        }
-		}
-...
-```
-That's just some extra stuff to put with the LR. Now we're finished with this silly little last request.
-
+That's it, our completed last request. 
 There are several other functions included in jailhandler, all of which have a good grasp of gamemode functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 

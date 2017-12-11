@@ -136,4 +136,100 @@ The last part of our LR creation IF you're simply following along is the "Menu H
 				}
 ```
 
-There are several other functions below this, all of which have a good grasp of gamemode functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 
+There is our first last request, completed in full. If you think that you comprehend exactly how this works, don't wait to get started. If not, there is another example we can try. We're going to go with a more RNG based LR, "Sniper!".
+
+Now we're going to do the same thing as above, and add it to the enum (as "RandomKill") and arrays. Sniper! uses the same sound as the Suicide LR, and it's already prepared. We'll use that sound in a special way later.
+
+Let's get started by moving down to `ManageRoundStart()` and apply one of the more useful stock functions we have in our arsenal.
+```cpp
+...
+		case RandomKill:
+		{
+			CPrintToChatAll("{tan}Look out! Sniper!"); // Print our starting message to all players
+			int rand = Client_GetRandom(CLIENTFILTER_ALIVE); // SMLib stock, finds a random living player
+			ForcePlayerSuicide(rand);	// Now let's smoke him. No fun allowed for that guy
+			int iTimer = gamemode.iRoundCount; // Now here is where things get complicated. We're about to set a timer, but we can't let the timer end and fire next round. 
+                        // Therefore we need to set an integer as the 'iRoundCount', which goes up one number after the round ends
+        /** Props to Nergal! again
+         * Wrapper function for easily setting up non-repeating timers
+         *
+         * @param func			Function pointer to call desired function when time elapses
+         * @param thinktime		time in seconds when timer function will be called
+         * @param param1		1st param for the call back function
+         * @param param2		2nd param for the call back function
+         *
+         * @noreturn
+         */
+
+        /*
+        If you need to use this and your function uses 3 parameters, modify it if necessary.
+        BUG/GLITCH: For some strange reason, SetPawnTimer doesn't work when u attempt to callback stock functions, interesting...
+        */
+			SetPawnTimer(RandSniper, GetRandomFloat(30.0, 60.0), iTimer); // 'RandSniper' is our function, our time between firing the function is a random 'float' between 30 seconds and 60 seconds
+                        // Lastly we need to carry over our iRoundCount to check it when the function fires
+		}
+...
+```
+
+It would be wise to keep functions out of jailhandler to avoid cluttering the file with a bunch of functions. RandSniper is in TF2Jail_Redux.sp, so let's go there and work out our function.
+```cpp
+public void RandSniper(const int iTimer) // There's iTimer again. 'const' prevents the number from being changed within the function
+// You don't have to do that, it's just a habit for me
+{ // Our stagnant number has been carried over from when we started the timer
+	if (iTimer != gamemode.iRoundCount) // If iTimer isn't the same number as the iRoundCount, kill the function
+		return;
+		
+	int rand = Client_GetRandom(CLIENTFILTER_ALIVE | CLIENTFILTER_NOBOTS);
+        // Finding another random client, the nobots filter isn't necessary but it's another one you can use
+	ForcePlayerSuicide(rand); // Same thing as before, but a little something extra
+	if (IsPlayerAlive(rand)) // Players that magically survived will still die
+		SDKHooks_TakeDamage(rand, 0, 0, 9001.0, DMG_DIRECT, _, _, _);
+	// We set the timer again to repeat what we've just done in a different random float
+	SetPawnTimer(RandSniper, GetRandomFloat(30.0, 60.0), gamemode.iRoundCount); // Another way to present the function
+        // iRoundCount is already an integer, so we don't have to set it to another
+}
+```
+Now we technically have a repeating timer, but it's always a different float between 30 and 60. A great function to use, but we're not done with our LR.
+
+Move back into jailhandler and let's finish customizing such a silly last request. Move to `ManageOnRoundEnd()`.
+```cpp
+...
+                // We're just gonna do it again, but meme and kill everyone
+		case RandomKill:SetPawnTimer(EndRandSniper, GetRandomFloat(0.1, 0.3), gamemode.iRoundCount);
+		default: {	}
+...
+```
+
+Back to TF2Jail_Redux.sp.
+```cpp
+public void EndRandSniper(const int iTimer)
+{ // Look familiar?
+	if (iTimer != gamemode.iRoundCount)
+		return;
+
+	int rand = Client_GetRandom(CLIENTFILTER_ALIVE | CLIENTFILTER_NOBOTS);
+
+	ForcePlayerSuicide(rand);
+	if (IsPlayerAlive(rand))
+		SDKHooks_TakeDamage(rand, 0, 0, 9001.0, DMG_DIRECT, _, _, _);
+	
+	SetPawnTimer(EndRandSniper, GetRandomFloat(0.1, 0.3), gamemode.iRoundCount); // Very familiar isn't it?
+}
+```
+
+Meme is done, let's finish up this sucker. Move to `ManagePlayerDeath()`.
+```cpp
+...
+		case RandomKill:
+		{ // !attacker means the attacker is false, or 0
+			if (!attacker) // 0 means that no client (or world) killed the player
+                        {
+				event.SetString("weapon", "sniperrifle"); // We set our weapon as a sniper rifle for obvious reasons
+                                EmitSoundToAll(SuicideSound); // Now we get to display our sound to everyone
+                        }
+		}
+...
+```
+That's just some extra stuff to put with the LR. Now we're finished with this silly little last request.
+
+There are several other functions included in jailhandler, all of which have a good grasp of gamemode functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 

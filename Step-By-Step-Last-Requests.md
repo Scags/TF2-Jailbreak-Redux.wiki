@@ -98,15 +98,17 @@ Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your
 
 The next part of our LR creation is the "Menu Handler" which controls what happens when someone picks the last request from the !givelr menu. Do the following:
 ```c
-			->case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
-			{
-				if (!CheckSet(client, arrLRS[Warday], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier
-					return; // If it's above the max, 'return' so we don't fire the code below this
-				CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to do a {default}Warday{tan}.", client); // Now we print to everyone's chat box what LR they have selected
-				gamemode.iLRPresetType = Warday; // Set the preset number to Warday. Then when the round resets, the 'gamemode.iLRType' which we've been switching so often will become Warday, allowing us to fire all of those functions.
-				arrLRS[Warday]++; // ++ (+1) to the array count
-				return; // Then return and delete the menu
-			}
+...
+	->case (Warday+1): // Like before, we add +1 because of the random lr being 0. (Warday + 1 = 12)
+	{
+		if (!CheckSet(client, arrLRS[Warday], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier
+			return; // If it's above the max, 'return' so we don't fire the code below this
+		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to do a {default}Warday{tan}.", client); // Now we print to everyone's chat box what LR they have selected
+		gamemode.iLRPresetType = Warday; // Set the preset number to Warday. Then when the round resets, the 'gamemode.iLRType' which we've been switching so often will become Warday, allowing us to fire all of those functions.
+		arrLRS[Warday]++; // ++ (+1) to the array count
+		return; // Then return and delete the menu
+	}
+...
 ```
 
 

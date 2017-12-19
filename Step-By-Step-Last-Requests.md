@@ -73,7 +73,8 @@ The next two functions don't apply to Warday, so let's skip down to `AddLRToMenu
 		->if (i == Warday)	// Do something like this
 			->iMax = 3;
 		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], arrLRS[i], iMax); // Our iMax would be 3, placing that number as the max when seen on the LR menu
-		Format(strID, sizeof(strID), "%i", i+1);	// Random LR is 0 within the menu, so we have to move everything in our LR enum up 1 integer to account for it. Don't touch this
+		Format(strID, sizeof(strID), "%i", i+1, arrLRS[i] >= iMax ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT); // Disables the LR selection if the max is too high
+	// Random LR is 0 within the menu, so we have to move everything in our LR enum up 1 integer to account for it. Don't touch this
 		menu.AddItem(strID, strName);
 	}
 ...

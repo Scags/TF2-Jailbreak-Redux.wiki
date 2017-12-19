@@ -11,7 +11,7 @@ We have sound in this certain LR so let's do ourselves a favor by defining it's 
 #define WardaySound		"tf2jailredux/warday.mp3"
 ```
 
-Move down the code a few lines. Here we see the `enum` which treats names/words as integers. Come up with a short and sweet name with no spaces in it and add it to the enum like sown.
+Move down the code a few lines. Here we see the `enum` which treats names/words as integers. Come up with a short and sweet name with no spaces in it and add it to the enum like shown.
 
 ```c#
 enum /** LRs **/

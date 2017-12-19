@@ -85,7 +85,7 @@ Get a stringmap property of JBGameMode
 native any JBGameMode_GetProperty(const char prop_name[64]);
 ```
 
-Set a stringmap property of a JBGameMode
+Set a stringmap property of JBGameMode
 ```c#
 native void JBGameMode_SetProperty(const char prop_name[64], any value);
 ```

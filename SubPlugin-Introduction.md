@@ -166,15 +166,15 @@ Now the HUD that is shown on the round of our custom LR will show it's name.
 Lastly we need to move to our menu, `ListLRsMenu` and the LR to the proper case selection:
 
 ```c#
-				case (VSH+1): // Enum value is 13, menu value is 14
-				{ // LR_DEFAULT is 5
-					if (!CheckSet(base.index, arrLRS[VSH], LR_DEFAULT)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
-						return;
-					CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to have a round of {default}Versus Saxton Hale{tan}.", base.index);
-					gamemode.iLRPresetType = VSH;
-					arrLRS[VSH]++; // Add 1 to our LR array count
-					return;
-				}
+	case (VSH+1): // Enum value is 13, menu value is 14
+	{ // LR_DEFAULT is 5
+		if (!CheckSet(base.index, arrLRS[VSH], LR_DEFAULT)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
+			return;
+		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to have a round of {default}Versus Saxton Hale{tan}.", base.index);
+		gamemode.iLRPresetType = VSH;
+		arrLRS[VSH]++; // Add 1 to our LR array count
+		return;
+	}
 ...
 ```
 Compile, upload both plugins, and then you're done.

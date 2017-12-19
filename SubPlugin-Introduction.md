@@ -166,7 +166,7 @@ Now the HUD that is shown on the round of our custom LR will show it's name.
 Lastly we need to move to our menu, `ListLRsMenu` and the LR to the proper case selection:
 
 ```c#
-				case (VSH+1): // Enum value is 19, menu value is 20
+				case (VSH+1): // Enum value is 13, menu value is 14
 				{ // LR_DEFAULT is 5
 					if (!CheckSet(base.index, arrLRS[VSH], LR_DEFAULT)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
 						return;

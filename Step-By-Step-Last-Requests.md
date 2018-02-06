@@ -23,7 +23,7 @@ enum /** LRs **/
 	FreedayAll = 4,
 	GuardMelee = 5,
 	HHHDay = 6, // DO NOT FORGET TO ADD A COMMA TO THE SECOND-TO-LAST LR IN THE ENUM
-	->TinyRound = 7 // Here it is, LR number 11
+	->TinyRound = 7 // Here it is, LR number 7
 
 ...
 ```

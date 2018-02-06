@@ -99,7 +99,7 @@ Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your
 ...
 ```
 
-The next function is `OnLRActivate()` which obviously happens when the round starts but has every living client contained in it. We're introduced to a `switch` statement which only "fires" code when that certain LR integer is active for the next round. Our LR integer is 11, which is also Warday, keeping the enum handy. Add the "case" below all of the other cases for organization, but keep it above "default" statement always.
+The next function is `OnLRActivate()` which obviously happens when the round starts but has every living client contained in it. We're introduced to a `switch` statement which only "fires" code when that certain LR integer is active for the next round. Our LR integer is 7, which is also TinyRound, keeping the enum handy. Add the "case" below all of the other cases for organization, but keep it above "default" statement always.
 ```cpp
 ...
 		->case TinyRound:SetEntPropFloat(client, Prop_Send, "m_flModelScale", 0.3); // m_flModelScale is, obviously, the scale of a client's model. Thus we make it tiny

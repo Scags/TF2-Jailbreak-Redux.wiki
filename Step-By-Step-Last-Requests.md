@@ -30,7 +30,7 @@ enum /** LRs **/
 
 Now we can use our last request integer to be used in all kinds of functions such as `switch` statements, `arrays`, and more. This is much better than memorizing what number our LR has
 
-Right below the enum we see another define. This is the maximum integer that the last request number can go to. We have it set to Warday which is also 11. The define's main purpose is the "Random Last Request" being able to grab a random integer between "FreedaySelf" and your new LR.
+Right below the enum we see another define. This is the maximum integer that the last request number can go to. We have it set to TinyRound which is also 7, so in turn we have 7 maximum last requests. The define's main purpose is the "Random Last Request" being able to grab a random integer between "FreedaySelf" and your new LR.
 ```cpp
 #define LRMAX		TinyRound + (g_hPluginsRegistered.Length) // Ignore g_hPluginsRegistered.Length. It has to do with sub-plugins
 ```

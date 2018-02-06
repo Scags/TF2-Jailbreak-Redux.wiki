@@ -79,8 +79,8 @@ float flKillSpree
 ```
 
 ### Function ###
-
-Create and spawn a weapon to a player (**Native**)
+###### All functions are natives ######
+Create and spawn a weapon to a player
 ```c
 int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
 ```
@@ -200,50 +200,17 @@ Initialize a player and reset their JailFighter attributes
 void Init_JB()
 ```
 
-Teleport a player to either a warday or freeday position (**Native**)
+Teleport a player to either a warday or freeday position
 ```c
 void TeleportToPosition(const int iLocation)
 ```
 
-Give a player the last request menu (**Native**)
+Give a player the last request menu
 ```c
 void ListLRS()
-```
-
-### Transitional Helpers ###
-Props to VoIDeD!
-
-Gets a player's TFTeam
-```c
-TFTeam Team
-```
-
-Gets a player's TFClass
-```c
-TFClassType Class
-```
-
-Set a player's TFClass
-```c
-void SetClass(TFClassType class, bool persistent = true)
 ```
 
 Set a player's custom model
 ```c
 void SetCustomModel(const char[] model)
-```
-
-Change a player's TFTeam
-```c
-void ChangeTeam(TFTeam team)
-```
-
-Regenerate a player
-```c
-void Regenerate()
-```
-
-Respawn a player
-```c
-void Respawn()
 ```

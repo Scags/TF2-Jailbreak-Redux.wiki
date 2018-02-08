@@ -47,136 +47,47 @@ public void OnAllPluginsLoaded()
 
 Congratulations, you can now use all of the fancy forwards that the plugin supplies.
 
-Now let's say we want to make sure that we hooked properly onto the plugin. So move on down and call the function:
+Now we want to make sure that we hooked properly onto the plugin. So move on down and call the function:
 ```c#
 public void CheckJBHooks()
 {
 	if (!JB_HookEx(OnLRRoundActivate, fwdOnLRRoundActivate))
 		LogError("Error Loading OnLRRoundActivate Forwards for JB VSH Sub-Plugin!");
 	if (!JB_HookEx(OnManageRoundStart, fwdOnManageRoundStart))
-		LogError("Error Loading OnManageRoundStart, Forwards for JB VSH Sub-Plugin!");
+		LogError("Error Loading OnManageRoundStart Forwards for JB VSH Sub-Plugin!");
 	if (!JB_HookEx(OnLRRoundEnd, fwdOnLRRoundEnd))
 		LogError("Error Loading OnLRRoundEnd Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnManageRoundEnd, fwdOnManageRoundEnd))
-		LogError("Error Loading OnManageRoundEnd Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnWardenGet, fwdOnWardenGet))
-		//LogError("Error Loading OnWardenGet Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnClientTouch, fwdOnClientTouch))
-		//LogError("Error Loading OnClientTouch Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnRedThink, fwdOnRedThink))
-		LogError("Error Loading OnRedThink Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnBlueNotWardenThink, fwdOnBlueNotWardenThink))
-		//LogError("Error Loading OnBlueNotWardenThink Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnAllBlueThink, fwdOnAllBlueThink))
-		LogError("Error Loading OnAllBlueThink Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnWardenThink, fwdOnWardenThink))
-		//LogError("Error Loading OnWardenThink Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnPlayerDied, fwdOnPlayerDied))
-		//LogError("Error loading OnPlayerDied Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnBuildingDestroyed, fwdOnBuildingDestroyed))
-		LogError("Error loading OnBuildingDestroyed Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnObjectDeflected, fwdOnObjectDeflected))
-		LogError("Error loading OnObjectDeflected Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnPlayerJarated, fwdOnPlayerJarated))
-		LogError("Error loading OnPlayerJarated Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnUberDeployed, fwdOnUberDeployed))
-		LogError("Error loading OnUberDeployed Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnPlayerSpawned, fwdOnPlayerSpawned))
-		LogError("Error loading OnPlayerSpawned Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnManageTimeLeft, fwdOnManageTimeLeft))
-		LogError("Error loading OnManageTimeLeft Forwards for JB VSH Sub-Plugin!");
-	//if (!JB_HookEx(OnMusicPlay, fwdOnMusicPlay))
-		//LogError("Error loading OnMusicPlay Forwards for JB VSH Sub-Plugin!");
-}
+	// And of course do this for all of the forwards you need
+...
 ```
-
-If we aren't hooked on plugin startup, we would get an error log message. The commented hooks aren't needed for the VSH sub-plugin, so there's no need to check them.
 
 The last step in the sub-plugin is easy, we just do what we would normally do with any other function, but we're hooked onto to the forwards!
 
 ```c#
 public void fwdOnLRRoundActivate(const JBPlayer player)
 { // OUR gamemode.iLRType IS 13! IF WE DON'T ADD THIS CHECK THEN THESE FUNCTIONS WILL ALWAYS FIRE WHEN THE FORWARD IS CALLED!!
-	if (!bEnabled.BoolValue || JBGameMode_GetProperty("iLRType") != 13)
+	if (!JBVSH[Enabled].BoolValue || JBGameMode_GetProperty("iLRType") != 13)
 		return;
 ...
 ```
 
-So you're done with your sub-plugin, but it won't work yet. We have to do some very minor things within jailhandler as the sub-plugin functionality is not 100% "solo-ifiable".
-
-Now open jailhandler.sp...
-
-Go here:
-
+The global ArrayList `arrLRS` handles the count of each last request in the core plugin. But we have to add to it whenever our LR is selected. So under that forward do as below
 ```c#
-enum /** LRs **/
+public void fwdOnLRPicked(const JBPlayer player, const int selection, const int value, ArrayList & arrLRS)
 {
-	Suicide = 0,	//
-	Custom = 1,		// These 2 shouldn't register with gameplay orientation and are kept out of randlr, -1 is regular gameplay btw
-	FreedaySelf = 2,
-	FreedayOther = 3,
-	FreedayAll = 4,
-	GuardMelee = 5,
-	HHHDay = 6,
-	TinyRound = 7,
-	HotPrisoner = 8,
-	Gravity = 9,
-	RandomKill = 10,
-	Warday = 11,
-	ClassWars = 12,
-	->VSH = 13			// DO NOT SET ANY NEW LRS UNDER THESE NUMBERS UNLESS YOU DISABLE OR ADJUST THE SUB PLUGIN!
-	//PH = 14,			// THEY WILL OVERLAP!
-};
-```
+	if (!JBVSH[Enabled].BoolValue || selection != 13) // Do our check as usual, but it's the index of 'selection'
+		return;
 
-Set your LR as the last number in the enum. You shouldn't skip numbers unless you disable the 'random last request' feature.
-
-Move down to `arrLRS[]` and change the number of the array to your lr name + 1.
-```c#
-int arrLRS[VSH + 1] = {	// Plus 1 to counterbalance the 0 in the enum
-```
-
-Then move to the bottom of the array and add another 0. (Don't add the '->')
-```c#
-... // This is our counter of how many times the LR has been selected this map
-	0,
-	->0
-};
-```
-
-Now move to the bottom of `char strLRNames[][]` and add the lr name:
-```c#
-...
-	"Class Wars",
-	->"Versus Saxton Hale"
-};
-```
-
-Unless you skipped anything that is called in the other jailhandler functions such as `ManageDownloads`, you can skip them all and move straight to `ManageHUDText` and go to the bottom of it:
-```c#
-...
-		case ClassWars:Format(strHudName, sizeof(strHudName), "Class Warfare");
-		->case VSH:Format(strHudName, sizeof(strHudName), "Versus Saxton Hale");
-		default: {	}
-...
-```
-
-Now the HUD that is shown on the round of our custom LR will show it's name.
-
-Lastly we need to move to our menu, `ListLRsMenu` and the LR to the proper case selection:
-
-```c#
-	case (VSH+1): // Enum value is 13, menu value is 14
-	{ // LR_DEFAULT is 5
-		if (!CheckSet(base.index, arrLRS[VSH], LR_DEFAULT)) // CheckSet(client, the array count of the LR, the max number of LRs allowed per map
-			return;
-		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen to have a round of {default}Versus Saxton Hale{tan}.", base.index);
-		gamemode.iLRPresetType = VSH;
-		arrLRS[VSH]++; // Add 1 to our LR array count
+	if (value >= JBVSH[PickCount].IntValue) // Shouldn't ever happen but we keep it just in case
+	{
+		CPrintToChat(player.index, "{red}[JailRedux]{tan} This LR has been picked the maximum amount of times for this map.");
+		player.ListLRS(); // Use our native
 		return;
 	}
-...
+	CPrintToChatAll("{red}[JailRedux]{tan} %N has decided to play a round of {default}Versus Saxton Hale{tan}.", player.index);
+	arrLRS.Set( selection, value+1 ); // We passed our ArrayList by ref so we can set it's values in the core plugin
+}
 ```
-Compile, upload both plugins, and then you're done.
+Sub-plugins are just about solo-ifiable as their own plugin without having to touch the core plugin unless you want hyper specific exceptions and whatnot.
 
 Congratulations, you have successfully used TF2JR's natives and forwards to their ability!

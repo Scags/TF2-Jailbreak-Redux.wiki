@@ -56,7 +56,7 @@ Simple enough. Now there is `LRMapStartVariables()` which will turn all of the n
 The next two functions don't apply to TinyRound, so let's skip down to `AddLRToMenu()` IF and only if we want to change the maximum times that the last request can be chosen for the map.
 ```cpp
 ...
-        for (int i = 0; i < sizeof(strLRNames); i++) // We loop through our entirety of LRs. < 'sizeof(strLRNames)` is "almost equal to LRMAX, keep it as is
+        for (int i = 0; i < sizeof(strLRNames); i++) // We loop through our entirety of LRs. < 'sizeof(strLRNames)` is "almost" equal to LRMAX, keep it as is
 	{ // This is just in case you don't want your LR to be the default '5' maximum picks per map
 		iMax = LR_DEFAULT;	// LR_DEFAULT is defined as 5
 		->if (i == TinyRound)	// Do something like this

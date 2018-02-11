@@ -195,3 +195,13 @@ enum eDoorsMode
 	UNLOCK
 };
 ```
+
+Find the current warden in the JailFighter instance
+```c
+JailFighter FindWarden()
+```
+
+Fire the current warden
+```c
+void FireWarden(bool prevent = true, bool announce = true)
+```

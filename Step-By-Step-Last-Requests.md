@@ -71,8 +71,8 @@ The next two functions don't apply to TinyRound, so let's skip down to `AddLRToM
 Next we need to add a small description of our LR to the "!listlrs" command. This is under `AddLRToPanel()`.
 ```c
 ...
-	panel.DrawItem("Headless Horsemann Day- Turns all players into the HHH");
-	->panel.DrawItem("Tiny Round- Honey I shrunk the players"); // listlr is a panel instead of a menu, so it's a different function
+	panel.AddItem("6", "Headless Horsemann Day- Turns all players into the HHH");
+	->panel.AddItem("7", "Tiny Round- Honey I shrunk the players");
 ...
 ```
 
@@ -81,12 +81,14 @@ Now we get to handle what happens when someone selects TinyRound for a last requ
 ...
 	->case TinyRound:
 	{
-		if (!CheckSet(client, arrLRS[TinyRound], LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. It would be obvious to keep it the same number as the 'iMax' from earlier. 
+		if (!CheckSet(client, value, LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. 
+		// It would be obvious to keep it the same number as the 'iMax' from earlier. 
 		// This is for safety because yaknow, bugs happen
+		// 'value' is the number of times the LR has been picked this map, handled in our ArrayList
 			return; // If it's above the max, 'return' so we don't fire the code below this
 		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen {default}Super Small{tan} for everyone.", client); // Now we print to everyone's chat box what LR they have selected
 		gamemode.iLRPresetType = TinyRound; // Set the preset number to TinyRound. Then when the round resets, the 'gamemode.iLRType' which we switch every other function will become TinyRound, allowing us to fire all of those functions.
-		arrLRS[TinyRound]++; // ++ (+1) to the array count
+		arrLRS.Set( request, value+1 ); // ++ (+1) to the array count
 		return; // Then return and delete the menu
 	}
 ...

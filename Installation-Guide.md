@@ -19,7 +19,7 @@ Now for plugin-specific installation
 
 
 # VSH Sub-Plugin Installation #
-The VSH sub-plugin obviously has custom sounds and models, they can be acquired [here[(http://www.mediafire.com/file/i6e6breb0fuk9gb/vsh_resources.zip).
+The VSH sub-plugin obviously has custom sounds and models, they can be acquired [here](http://www.mediafire.com/file/i6e6breb0fuk9gb/vsh_resources.zip).
 
 But the plugin ALSO supports the new Jungle Inferno model! If you don't have it, it can be found [here](https://sta.sh/01m7nmlcpx3z).
 

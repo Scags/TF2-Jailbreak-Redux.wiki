@@ -151,7 +151,23 @@ The next function that we need is `ManageCells()` which is our door functionalit
 		default: {	}
 ...
 ```
-The very last part that we have to 
+The very last part that we have to add damage management to our LR. The forward which calls this requires LR enums to be separate from the default statement, as shown under `ManageOnTakeDamage()`:
+```cpp
+switch (gamemode.iLRType)
+	{
+		case
+			Suicide,
+			Custom,
+			FreedaySelf,
+			FreedayOther,
+			FreedayAll,
+			GuardMelee,
+			HHHDay,
+			->TinyRound
+			: // If you don't ever plan on using sub-plugin last requests,
+			  // You can just switch this to a default:
+...
+```
 That's it, our completed last request. 
 There are several other functions included in jailhandler, all of which have a good grasp of gamemode functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 
 

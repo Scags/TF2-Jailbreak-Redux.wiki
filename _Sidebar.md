@@ -4,7 +4,8 @@
 ## [Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
 ##### [Step By Step Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#step-by-step-last-requests) #####
 ##### [SubPlugin Introduction](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#sub-plugin-introduction) #####
-## Installation Guide ##
-##### Core Plugin Installation #####
-##### VSH Plugin Installation #####
-##### PH Plugin Installation #####
+## [Installation Guide](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide) ##
+##### [Core Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#core-installation) #####
+##### [Inclusive Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#inclusive-installation) #####
+##### [VSH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#vsh-sub-plugin-installation) #####
+##### [PH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#ph-sub-plugin-installation) #####

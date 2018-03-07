@@ -2,7 +2,7 @@ This is the TF2Jail Redux installation guide. This first part covers installatio
 # Core Installation #
 The plugin named TF2Jail_Redux.smx under the plugins/ folder is obviously required to run the gamemode, however every other plugin is optional, and we will get to those later. Extract the .smx to your plugins/ folder. 
 
-Then extract the the configs/tf2jail/ folder to your server's configs/ folder. There are 3 config files in there, but weaponblocker.cfg will only operate if the TF2JailRedux_WeaponBlocker plugin is loaded into the server. If you need help editing either mapconfig.cfg or textnodes.cfg consult [this](INSERTLINKHERE).
+Then extract the the configs/tf2jail/ folder to your server's configs/ folder. There are 3 config files in there, but weaponblocker.cfg will only operate if the TF2JailRedux_WeaponBlocker plugin is loaded into the server. If you need help editing either mapconfig.cfg or textnodes.cfg consult [this](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design).
 
 The scripting/ folder and it's contents are unneeded by yourself unless you have plans to edit the plugin, but it is required to be distributed along with every released SourceMod plugin.
 

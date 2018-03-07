@@ -1,234 +1,411 @@
 # Natives #
 
-Register a sub-plugin to use TF2Jail Redux's forwards
 ```c#
+/**
+ *	Registers a plugin to be able to use TF2Jail's forwards
+ *	NOTE: The purpose of this native is to register last-request subplugins, you don't need to register plugins to use forwards, simply hook what forward you need.
+ *	If you add a last request and want to test it before you allow all players to use it, do NOT register the sub-plugin, and use sm_setpreset to activate the lr type for next round.
+ *	
+ *	@param plugin_name		Module name you want your calling plugin to be identified under.
+ *
+ *	@return					Integer of the plugin array index
+ */
 native int TF2JailRedux_RegisterPlugin(const char plugin_name[64]);
 ```
 
-Hook a sub-plugin to a function
 ```c#
+/**
+ *	Hook function from the core plugin and use them within another plugin
+ *
+ *	@param callbacktype 	Enum type to hook into
+ *	@param callback 		Function to call when the forward is called
+ *	
+ *	@noreturn
+*/
 native void JB_Hook(const int callbacktype, JBHookCB callback);
 ```
 
-Determine if a plugin is being hooked by TF2JR's forwards
 ```c#
+/**
+ *	Determine if this function is hooked into forward calls.
+ *	@NOTE 					This automatically hooks functions into forwards if it wasn't already (if possible).
+ *
+ *	@param callbacktype 	Enum type to hook into.
+ *	@param callback 		Function to call when the forward is called.
+ *
+ *	@return 				True on success or if the function was already hooked.
+*/	
 native bool JB_HookEx(const int callbacktype, JBHookCB callback);
 ```
 
-Unhook a sub-plugin to a function
 ```c#
+/**
+ *	Unhook a function from forward calls.
+ *
+ *	@param callbacktype 	Enum type to unhook from.
+ *	@param callback 		Function to unhook calls from.
+ *
+ *	@noreturn
+*/
 native void JB_Unhook(const int callbacktype, JBHookCB callback);
 ```
 
-Determine if a plugin is not being hooked by TF2JR's forwards
 ```c#
+/**
+ *	Determine if a function is unhooked from forward calls.
+ *	@NOTE 					This automatically unhooks functions from forwards if they weren't already (if possible).
+ *	
+ *	@param callbacktype 	Enum type to unhook from.
+ *	@param callback 		Function to hunhook calls from.
+ *
+ *	@return 				True on successful unhook, false otherwise or if function wasn't hooked.
+*/
 native bool JB_UnhookEx(const int callbacktype, JBHookCB callback);
 ```
 ### JBPlayer methodmap ###
-Initialize a player into the JBPlayer instance
+
 ```c#
-native JBPlayer(const int index, bool userid=false);
+/**
+ * Constructs an instance of the JailFighter internal methodmap.
+ *	 
+ * @param index			Index (or the userid) of a player.
+ * @param userid		If using userid instead of player index, set this param to true.
+ *
+ * @return				A player instance of the JBPlayer methodmap.
+*/
+public native JBPlayer(const int index, bool userid = false);
 ```
 
-Hook a player's userid
 ```c#
-native get();
+/**
+ * Gets the userid of the JB player instance.
+ *
+ * @return				The bare player userid integer.
+*/
+property int userid 
+{
+	public native get();
+}
 ```
 
-Hook a player's index
 ```c#
-native get();
+/**
+ * Gets the index of the JB player instance.
+ *
+ * @return				The bare player index integer.
+*/
+property int index 
+{
+	public native get();
+}
 ```
 
-Get a player's stringmap property
 ```c#
-native any GetProperty(const char prop_name[64]);
+/**
+ * Gets the property of the internal JailFighter methodmap.
+ *
+ * @param prop_name		Name of property you want to access data from.
+ * @param item			Reference to use of the variable to overwrite with data from the property.
+ *
+ * @return				Property value called if it was valid
+*/
+public native any GetProperty(const char prop_name[64]);
 ```
 
-Set a player's stringmap property
 ```c#
-native void SetProperty(const char prop_name[64], any value);
+/**
+ * Sets the property of the internal JB methodmap.
+ * NOTE: You can use this to create new properties which GetProperty can access!
+ *
+ * @param prop_name		Name of the property you want to override data from (works like StringMap).
+ * @param value			Data you want the property to hold.
+ *
+ * @noreturn
+*/
+public native void SetProperty(const char prop_name[64], any value);
 ```
 
-Spawn a weapon to a player
 ```c#
-native int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att);
+/**
+ *	Creates and spawns a weapon to a player.
+ *
+ *	@param name 		Entity name of the weapon being spawned (Cannot be a wearable).
+ *	@param index 		Item index of the weapon.
+ *	@param level		Item level of the weapon.
+ *	@param qual			Item quality of the weapon.
+ *	@param att 			Item attributes separated by " ; ".
+ *
+ *	@return				The weapon spawned to the client.
+*/
+public native int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att);
 ```
 
-Force change a player's team
 ```c#
-native void ForceTeamChange(const int team, bool spawn = false);
+/**
+ *	Retrieve an item definition index of a player's weaponslot.
+ *
+ *	@param slot 		Slot to grab the item index from.
+ *
+ *	@return 			Index of the valid, equipped weapon.
+*/
+public native int GetWeaponSlotIndex(const int slot);
 ```
 
-Teleport a player to a spawn
 ```c#
-native void TeleToSpawn(int team = 0)
+/**
+ *	Set the alpha magnitude a player's weapons.
+ *
+ *	@param alpha 		Number from 0 to 255 to set on the weapon.
+ *
+ *	@noreturn
+*/
+public native void SetWepInvis(const int alpha);
 ```
 
-Teleport a player either to a warday or freeday teleport
 ```c#
-native void TeleportToPosition(const int iLocation);
+/**
+ *	Silently switch a player's team.
+ *
+ *	@param team 		Team to switch to.
+ *	@param spawn 		Determine whether or not to respawn the client.
+ *
+ *	@noreturn
+*/
+public native void ForceTeamChange(const int team, bool spawn = true);
 ```
 
-List the LR menu to a player
 ```c#
-native void ListLRS();
+/**
+ *	Teleport a player either to a freeday or warday location.
+ *	@NOTE 				If gamemode teleport properties are not true, player will be teleported to map's origin
+ *
+ *	@param location 	Location to teleport the client.
+ *
+ *	@noreturn
+*/
+public native void TeleportToPosition(const int location);
 ```
 
-Strip a player from all of their items
 ```c#
-native void PreEquip();
+/**
+ *	List the last request menu to the player.
+ *
+ *	@noreturn
+*/
+public native void ListLRS();
 ```
 
-Set a player's ammo table
 ```c#
-native void SetAmmotable(const int wepslot, const int val);
+/**
+ *	Remove all weapons, disguises, and wearables from a client.
+ *
+ *	@noreturn
+*/
+public native void PreEquip();
 ```
 
-Set a player's clip table
 ```c#
-native void SetCliptable(const int wepslot, const int val);
+/**
+ *	Teleport a player to the appropriate spawn location.
+ *
+ *	@param team 		Team spawn to teleport the client to.
+ *
+ *	@noreturn
+*/
+public native void TeleToSpawn(int team = 0);
 ```
 
-Teleport a player to a certain spawn room
 ```c#
-native void TeleToSpawn(int team = 0);
+/**
+ *	Spawn a small healthpack at the client's origin.
+ *
+ *	@param ownerteam 	Team to give the healthpack.
+ *
+ *	@noreturn
+*/
+public native void SpawnSmallHealthPack(int ownerteam = 0);
 ```
 
-Spawn a small health pack directly at a player
 ```c#
-native void SpawnSmallHealthPack(int ownerteam = 0);
+/**
+ *	Mute a client through the plugin.
+ *	@NOTE 				Players that are deemed as admins will never be muted
+ *
+ *	@noreturn
+*/
+public native void MutePlayer();
 ```
 
-Mute the player through the plugin
 ```c#
-native void MutePlayer();
+/**
+ *	Initialize a player as a freeday
+ *	@NOTE 				Does not teleport them to the freeday location
+ *
+ *	@noreturn
+*/
+public native void GiveFreeday();
 ```
 
-Give the player a freeday
 ```c#
-native void GiveFreeday();
+/**
+ *	Terminate a player as a freeday.
+ *
+ *	@noreturn
+*/
+public native void RemoveFreeday();
 ```
 
-Remove a player's freeday
 ```c#
-native void RemoveFreeday();
+/**
+ *	Remove all player weapons that are not their melee.
+ *
+ *	@noreturn
+*/
+public native void StripToMelee();
 ```
 
-Remove all weaponslots from a certain player other than their melee
 ```c#
-native void StripToMelee();
+/**
+ *	Strip a player of all of their ammo.
+ *
+ *	@noreturn
+*/
+public native void EmptyWeaponSlots();
 ```
 
-Empty a player's clips and reserve ammo
 ```c#
-native void EmptyWeaponSlots();
+/**
+ *	Unmute a player through the plugin.
+ *
+ *	@noreturn
+*/
+public native void UnmutePlayer();
 ```
 
-Unmute a player through the plugin
 ```c#
-native void UnmutePlayer();
+**
+ *	Initialize a player as the warden.
+ *	@NOTE 				This automatically gives the player the warden menu
+ *
+ *	@noreturn
+*/
+public native void WardenSet();
 ```
 
-Initialize a player as the warden
 ```c#
-native void WardenSet();
+/**
+ *	Terminate a player as the warden.
+ *
+ *	@noreturn
+*/
+public native void WardenUnset();
 ```
 
-"De"nitialize a player as the warden
 ```c#
-native void WardenUnset();
+/**
+ *	Convert a player into the Horseless Headless Horsemann.
+ *
+ *	@noreturn
+*/
+public native void MakeHorsemann();
 ```
 
-Make a player the HHH Jr
 ```c#
-native void MakeHorsemann();
+/**
+ *	Give a player the warden menu.
+ *
+ *	@noreturn
+*/
+public native void WardenMenu();
 ```
 
+```c#
+/**
+ *	Allow a player to climb walls upon hitting them.
+ *
+ *	@param weapon 		Weapon the client is using to attack.
+ *	@param upwardvel	Velocity to send the client (in hammer units).
+ *	@param health 		Health to take from the client.
+ *	@param attackdelay 	Length in seconds to delay the player in attacking again.
+ *
+ *	@noreturn
+*/
+public native void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay);
+```
 
 ### JBGameMode functions ###
-Get a stringmap property of JBGameMode
+
 ```c#
+/**
+ *	Get a property value from the JailGameMode internal methodmap (works like StringMap)
+ *
+ *	@param prop_name 		Property key to call from
+ *
+ *	@return 				Value received from called key
+*/
 native any JBGameMode_GetProperty(const char prop_name[64]);
 ```
 
-Set a stringmap property of JBGameMode
 ```c#
+/**
+ *	Set a property to the JailGameMode internal methodmap.
+ *	@NOTE 					This can set properties that GetProperty can access!
+ *
+ *	@param prop_name 		Property key to set into the StringMap
+ *	@param value 			Value to set to it.
+ *
+ *	@noreturn
+*/
 native void JBGameMode_SetProperty(const char prop_name[64], any value);
 ```
 
-Find a random player to make warden
 ```c#
+/**
+ *	Retrieve the amount of living/playing players in the server.
+ *
+ *	@return 				The number of players currently alive.
+*/
+native int JBGameMode_Playing();
+```
+
+```c#
+/**
+ *	Find and Initialize a random player as the warden.
+ *
+ *	@noreturn
+*/
 native void JBGameMode_FindRandomWarden();
 ```
 
-Cell door functionality
 ```c#
+/**
+ *	Handle the cell doors.
+ *
+ *	@param status 			Type of cell door usage found in the eDoorsMode enum.
+ *
+ *	@noreturn
+*/
 native void JBGameMode_ManageCells(const eDoorsMode status);
 ```
-# Forwards #
 
-OnLRRoundActivate,
-OnLRRoundEnd,
-OnWardenGet,
-OnRedThink,
-OnBlueNotWardenThink,
-OnAllBlueThink,
-OnWardenThink,
-OnPlayerPrepped
 ```c#
-function void (const JBPlayer Player);
+/**
+ *	Find the current warden if one exists.
+ *
+ *	@return 				The current warden.
+ *
+*/
+native int JBGameMode_FindWarden();
 ```
 
-OnPlayerSpawned
 ```c#
-function void (const JBPlayer Player, Event event);
-```
-
-OnClientTouch,
-OnPlayerJarated,
-OnUberDeployed
-```c#
-function void (const JBPlayer Player, const JBPlayer Victim);
-```
-
-OnBuildingDestroyed
-```c#
-function void (const JBPlayer Attacker, const int building, Event event);
-```
-
-OnPlayerDied,
-OnPlayerAirblasted
-```c#
-function void (const JBPlayer Attacker, const JBPlayer Victim, Event event);
-```
-
-OnManageRoundStart
-```c#
-function void ();
-```
-
-OnManageRoundEnd
-```c#
-function void (Event event);
-```
-
-OnMenuAdd
-```c#
-function void (Menu & menu);
-```
-
-OnPanelAdd
-```c#
-function void (Panel & panel);	
-```
-
-OnLRTextHud
-```c#
-function void (char strHud[128]);
-```
-
-OnLRPicked
-```c#
-function void (const JailFighter Player, const int request);
+/** 
+ *	Find and terminate the current warden.
+ *
+ *	@param prevent 			Prevent the player from becoming warden again.
+ * 	@param announce 		Display to all players that the warden was fired.
+ *
+ *	@noreturn
+*/
+native void JBGameMode_FireWarden(bool prevent = true, bool announce = true);
 ```

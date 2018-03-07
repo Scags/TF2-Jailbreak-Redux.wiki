@@ -4,7 +4,7 @@
 
 ## [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) ##
 
-## [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Step-By-Step-Last-Requests) ##
+## [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
 
 ## [Player Methodmap](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Player-Methodmap) ##
 

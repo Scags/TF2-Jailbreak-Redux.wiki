@@ -284,7 +284,7 @@ public native void UnmutePlayer();
 ```
 
 ```c#
-**
+/**
  *	Initialize a player as the warden.
  *	@NOTE 				This automatically gives the player the warden menu
  *

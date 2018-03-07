@@ -10,4 +10,6 @@
 
 ## [GameMode Methodmap](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/GameMode-Methodmap) ##
 
-## [Forwards and Natives](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Forwards-and-Natives) ##
+## [Natives](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Natives) ##
+
+## [Forwards](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Forwards) ##

@@ -1,4 +1,4 @@
-All of TF2Jail Redux's forwards are organized within a typeset. These function callbacks are what you use to hook into in your own sub-plugin (a lot like SDKHooks).
+All of TF2Jail Redux's forwards are organized within a typeset. These function callbacks are what you use to hook function calls from the core plugin and use local functions from your sub-plugin to hook into them (a lot like SDKHooks).
 
 ```c#
 typeset JBHookCB 

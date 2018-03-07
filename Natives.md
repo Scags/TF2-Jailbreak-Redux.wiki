@@ -1,5 +1,6 @@
 # Natives #
 
+### Functional ###
 ```c#
 /**
  *	Registers a plugin to be able to use TF2Jail's forwards
@@ -62,7 +63,7 @@ native void JB_Unhook(const int callbacktype, JBHookCB callback);
 */
 native bool JB_UnhookEx(const int callbacktype, JBHookCB callback);
 ```
-### JBPlayer methodmap ###
+### Player ###
 
 ```c#
 /**
@@ -333,7 +334,7 @@ public native void WardenMenu();
 public native void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay);
 ```
 
-### JBGameMode functions ###
+### GameMode ###
 
 ```c#
 /**

@@ -1,4 +1,4 @@
-## [Installation Guide](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide) ##
+# [Installation Guide](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide) #
 ##### [Core Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#core-installation) #####
 ##### [Inclusive Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#inclusive-installation) #####
 ##### [VSH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#vsh-sub-plugin-installation) #####

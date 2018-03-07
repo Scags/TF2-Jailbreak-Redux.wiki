@@ -58,12 +58,13 @@ The next two functions don't apply to TinyRound, so let's skip down to `AddLRToM
 ...
         for (int i = 0; i < sizeof(strLRNames); i++) // We loop through our entirety of LRs. < 'sizeof(strLRNames)` is "almost" equal to LRMAX, keep it as is
 	{ // This is just in case you don't want your LR to be the default '5' maximum picks per map
-		iMax = LR_DEFAULT;	// LR_DEFAULT is defined as 5
+		max = LR_DEFAULT;	// LR_DEFAULT is defined as 5
 		->if (i == TinyRound)	// Do something like this
-			->iMax = 3;
-		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], arrLRS[i], iMax); // Our iMax would be 3, placing that number as the max when seen on the LR menu
+			->max = 3;
+		value = arrLRS.Get(i); // Get the proper count of the LR
+		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], value, max); // Our max would be 3, placing that number as the maximum when seen on the LR menu
 		IntToString(i, strID, sizeof(strID)); 
-		menu.AddItem(strID, strName, arrLRS[i] >= iMax ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT); // Disables the LR selection if the max is too high. Ignore it.
+		menu.AddItem(strID, strName, value >= max ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT); // Disables the LR selection if the maximum is too high
 	}
 ...
 ```
@@ -88,8 +89,7 @@ Now we get to handle what happens when someone selects TinyRound for a last requ
 			return; // If it's above the max, 'return' so we don't fire the code below this
 		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen {default}Super Small{tan} for everyone.", client); // Now we print to everyone's chat box what LR they have selected
 		gamemode.iLRPresetType = TinyRound; // Set the preset number to TinyRound. Then when the round resets, the 'gamemode.iLRType' which we switch every other function will become TinyRound, allowing us to fire all of those functions.
-		arrLRS.Set( request, value+1 ); // ++ (+1) to the array count
-		return; // Then return and delete the menu
+		arrLRS.Set( request, value+1 ); // +1 to the array count
 	}
 ...
 ```
@@ -97,7 +97,7 @@ Now we get to handle what happens when someone selects TinyRound for a last requ
 Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your screen. We need to make it show up as our LR name.
 ```cpp
 ...
-		->case TinyRound: Format(strHudName, sizeof(strHudName), "Tiny Round"); // If you don't want a HUD text, skip the function. The HUD will be blank
+		->case TinyRound: strcopy(strHudName, sizeof(strHudName), "Tiny Round"); // If you don't want a HUD text, skip the function. The HUD will be blank
 ...
 ```
 
@@ -105,8 +105,6 @@ The next function is `OnLRActivate()` which obviously happens when the round sta
 ```cpp
 ...
 		->case TinyRound:SetEntPropFloat(client, Prop_Send, "m_flModelScale", 0.3); // m_flModelScale is, obviously, the scale of a client's model. Thus we make it tiny
-...
-		default: {	} // Default is blank which fires no code, so if you don't need this function for your LR, skip the function in its entirety
 ...
 ```
 
@@ -116,7 +114,7 @@ Now we're going to go through the function that fires on round start again. This
 	->case TinyRound:
 	{
 		EmitSoundToAll(TinySound); // We get to use our sound
-		CPrintToChatAll("{red}[JailRedux]{tan} SuperSmall for everyone activated.");
+		CPrintToChatAll("{tan} SuperSmall for everyone activated.");
 		gamemode.bIsWardenLocked = true; // We don't need a warden for this sweet LR
 	}
 ...
@@ -125,11 +123,11 @@ Now we're going to go through the function that fires on round start again. This
 We now have `ManageRoundEnd()` which just handles the end of a round. We don't want people to magically because normal sized again, so we set a timer to delay that for a bit.
 ```cpp
 ...
-	->case TinyRound:SetPawnTimer(ResetModelProps, 1.0, player.index); // SetPawnTimer() is just a simple, non-repeating timer stock function that we have in our arsenal. player.index is the client's index. 
+	->case TinyRound:SetPawnTimer(ResetModelProps, 1.0, player.index); // SetPawnTimer() is just a simple, non-repeating timer function that we have in our arsenal. player.index is the client's index. 
 	// The ResetModelProps() function just sets the model scale back to 1.0, easy stuff
 ...
 ```
-We get to skip around and go back in time to `ManageFFTimer()` where the Friendly-Fire functionaly is, of course, managed. So we get to use the handy dandy SetPawnTimer() again to set a delay to turn on Friendly-Fire.
+We get to skip around and go back in time to `ManageFFTimer()` where the Friendly-Fire functionality is, of course, managed. So we get to use the handy dandy SetPawnTimer() again to set a delay to turn on Friendly-Fire.
 ```cpp
 ...
 		->case 

@@ -9,5 +9,8 @@
 ##### [SubPlugin Introduction](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#sub-plugin-introduction) #####
 ## [Player Methodmap](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Player-Methodmap) ##
 ## [GameMode Methodmap](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/GameMode-Methodmap) ##
-## [Forwards and Natives](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Forwards-and-Natives) ##
+## [Natives](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives) ##
+##### [Functional](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#functional)
+##### [Player](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#player) #####
+##### [GameMode](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#gamemode) #####
 ## [Forwards](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Forwards) ##

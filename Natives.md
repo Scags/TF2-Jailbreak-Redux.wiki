@@ -1,5 +1,3 @@
-# Natives #
-
 ## Functional ##
 ```c#
 /**

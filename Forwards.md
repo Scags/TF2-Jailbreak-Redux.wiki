@@ -36,11 +36,15 @@ typeset JBHookCB
 	*/
 	function void (const JBPlayer Victim, const JBPlayer Attacker, Event event);
 
-	//	OnManageRoundStart
+	/*
+		OnDownloads
+		OnManageRoundStart
+		OnCheckLivingPlayers
+	*/
 	function void ();
 
 	//	OnMenuAdd
-	function void (Menu & menu, ArrayList array);
+	function void (Menu &menu, ArrayList array);
 
 	// 	OnManageRoundEnd
 	function void (Event event);
@@ -49,27 +53,31 @@ typeset JBHookCB
 		OnPanelAdd
 		OnWMenuAdd
 	*/
-	function void (Menu & menu);	
+	function void (Menu &menu);	
 
 	// 	OnLRTextHud
 	function void (char strHud[128]);
 
 	// 	OnLRPicked
-	function void (const JBPlayer Player, const int request, const int value, ArrayList & array);
+	function void (const JBPlayer Player, const int request, const int value, ArrayList &array);
 
 	// 	OnHurtPlayer
 	function void (const JBPlayer Victim, const JBPlayer Attacker, int damage, int custom, int weapon, Event event);
 
 	// 	OnHookDamage
-	function Action (const JBPlayer Victim, int & attacker, int & inflictor, float & damage, int & damagetype, int & weapon, float damageForce[3], float damagePosition[3], int damagecustom);
+	function Action (const JBPlayer Victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom);
 
 	//	OnWMenuSelect
 	function void (const JBPlayer Player, const char[] index);
 
 	// OnPlayMusic
-	function Action (char song[PLATFORM_MAX_PATH], float & time);
+	function Action (char song[PLATFORM_MAX_PATH], float &time);
 
-	// OnTimeEnd
+	/*
+		OnTimeEnd
+		OnLastGuard		Return Handled to stop "One Guard Left" message. Return Stop to not fire OnCheckLivingPlayers
+		OnLastPrisoner	Return Stop to not fire OnCheckLivingPlayers
+	*/
 	function Action ();
 };
 ```

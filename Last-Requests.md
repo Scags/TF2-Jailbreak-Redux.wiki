@@ -1,4 +1,3 @@
-# Last Requests #
 Last requests are basically the most crucial part of the Jailbreak plugin. Shown here are two ways that you can create last requests. Fortunately, hard-coding them with TF2Jail Redux has been as simplified as possible with the organization within jailhandler.sp. Alternatively, you can create your own sub-plugin and hook into forwards that you want and need that correspond to your last request.
 
 # Step By Step Last Requests #

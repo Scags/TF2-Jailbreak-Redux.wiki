@@ -1,4 +1,3 @@
-# JailFighter #
 
 ### int ###
 
@@ -202,7 +201,7 @@ void Init_JB()
 
 Teleport a player to either a warday or freeday position
 ```c
-void TeleportToPosition(const int iLocation)
+void TeleportToPosition(const int location)
 ```
 
 Give a player the last request menu

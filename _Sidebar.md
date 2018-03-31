@@ -8,7 +8,7 @@
 ##### [Regular Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands#regular-commands)
 ##### [Admin Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands#admin-commands)
 # [Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests) #
-##### [Already Include](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#already-included) #####
+##### [Already Included](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#already-included) #####
 ##### [Step By Step Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#step-by-step-last-requests) #####
 ##### [SubPlugin Introduction](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#sub-plugin-introduction) #####
 # [Player Methodmap](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Player-Methodmap) #

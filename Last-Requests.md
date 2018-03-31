@@ -1,7 +1,25 @@
 Last requests are basically the most crucial part of the Jailbreak plugin. Shown here are two ways that you can create last requests. Fortunately, hard-coding them with TF2Jail Redux has been as simplified as possible with the organization within jailhandler.sp. Alternatively, you can create your own sub-plugin and hook into forwards that you want and need that correspond to your last request.
 
+# Already Included #
+TF2Jail Redux already has some last requests built into them. They can be used as a reference when creating your own lr.
+- **Random Last Request**: Exactly how it's stated, grabs a random lr from the entire list to use for next round.
+- **Custom**: Type in chat what type of custom last request you want.
+- **Freeday for Yourself**: Give yourself a freeday.
+- **Freeday for Others**: Give up to the cvar-dictated amount of players to receive a freeday.
+- **Freeday for All**: Give the entire server a freeday.
+- **Guards Melee Day**: Guards will be restricted to their melee weapons.
+- **Headless Horsemann Day**: Turn the entire server into the HHHJr.
+- **Tiny Round**: Mini-fy everybody.
+- **Hot Prisoner**: Ignite all the prisoners.
+- **Low Gravity**: Go to the Moon.
+- **Sniper!**: Get a hired gun. (My favorite)
+- **Warday**: Team deathmatch.
+- **Class Wars**: Class restricted deathmatch.
+- **Versus Saxton Hale**: If it's enabled, play a nice round of Saxton Hale.
+- **Prophunt**: If it's enabled, play a nice round of Prophunt.
+
 # Step By Step Last Requests #
-This first part is for people with very little SourcePawn experience. If you know what you're doing, you can ignore this and go on making your sweet last request. On the other hand, if you have no SourcePawn experience at all, you may be better off using the original TF2Jail plugin.
+This part is for people with very little SourcePawn experience. If you know what you're doing, you can ignore this and go on making your sweet last request. On the other hand, if you have no SourcePawn experience at all, you may be better off using the original TF2Jail plugin.
 
 Let's say you have a grand idea for a last request, but you aren't exactly sure how the TF2JR LR building works. Here are step-by-step tutorial as to how you can make your very own custom LR! You'll be guided with an arrow '->' so don't put that in your code.
 

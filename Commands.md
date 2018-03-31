@@ -86,8 +86,10 @@ Allows the warden to create a marker that players can see/hear. (Must be enabled
 
 
 Allows the Warden to use a laser pointer by holding Reload.
+
 `sm_wlaser`,
 `sm_wl`
+
 
 ## Admin Commands ##
 

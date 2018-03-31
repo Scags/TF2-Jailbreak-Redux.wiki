@@ -85,6 +85,10 @@ Allows the warden to create a marker that players can see/hear. (Must be enabled
 `sm_wmk`
 
 
+Allows the Warden to use a laser pointer by holding Reload.
+`sm_wlaser`,
+`sm_wl`
+
 ## Admin Commands ##
 
 All admin commands require the Generic Admin Flag except for the noted, debugging commands, which are root.

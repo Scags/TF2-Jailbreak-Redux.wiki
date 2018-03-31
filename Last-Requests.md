@@ -3,6 +3,7 @@ Last requests are basically the most crucial part of the Jailbreak plugin. Shown
 # Already Included #
 TF2Jail Redux already has some last requests built into them. They can be used as a reference when creating your own lr.
 - **Random Last Request**: Exactly how it's stated, grabs a random lr from the entire list to use for next round.
+- **Suicide**: End the suffering.
 - **Custom**: Type in chat what type of custom last request you want.
 - **Freeday for Yourself**: Give yourself a freeday.
 - **Freeday for Others**: Give up to the cvar-dictated amount of players to receive a freeday.

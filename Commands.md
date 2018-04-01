@@ -193,6 +193,11 @@ Teleport all players to their warday teleport location.
 `sm_sw`
 
 
+Reload TF2Jail Redux's config file.
+
+`sm_reloadjailcfg`
+
+
 ### Root Commands ###
 
 Set gamemode.iLRPresetType.

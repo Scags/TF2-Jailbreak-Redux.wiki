@@ -1,0 +1,345 @@
+Status of the plugin: (1 = on, 0 = off)
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_enable`
+
+
+
+Plugin version. Do NOT touch.
+
+- `tf2jr_version`
+
+
+
+Should the plugin autobalance teams?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_auto_balance`
+
+
+
+Ratio for autobalance: (Example: 0.5 = 2:4)
+
+- Default: 5
+- Max: 1
+- Min: 0.1
+- `sm_tf2jr_balance_ratio`
+
+
+
+Time after Arena round start to open doors in seconds.
+
+- Default: 60
+- Max: 120
+- Min: 0
+- `sm_tf2jr_cell_timer`
+
+
+
+Max number of freedays for the Freeday For Others LR.
+
+- Default: 3
+- Max: 16
+- Min: 1
+- `sm_tf2jr_freeday_limit`
+
+
+
+Kill 'point_servercommand' entities.
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_point_servercommand`
+
+
+
+Remove Freedays on Last Request.
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_freeday_removeonlr`
+
+
+
+Remove Freedays on Last Guard.
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_freeday_removeonlastguard`
+
+
+
+Time in seconds after Warden is unset or lost to lock Warden.
+
+- Default: 20
+- Min: 1
+- `sm_tf2jr_warden_timer`
+
+
+
+Status of the round timer.
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_roundtimer_status`
+
+
+
+Amount of time normally on the timer (if enabled).
+
+- Default: 600
+- Min: 0
+- `sm_tf2jr_roundtimer_time`
+
+
+
+Amount of time on 1st day freeday.
+
+- Default: 300
+- Min: 0
+- `sm_tf2jr_roundtimer_time_freeday`
+
+
+
+Should freedays be removed upon a freeday player's collection of ammo?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_red_ammo`
+
+
+
+Should players be allowed to pick up dropped weapons?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_dropped_weapons`
+
+
+
+Should freeday players lose their freeday if they hit/break a vent?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_vent_freeday`
+
+
+
+Allow the Warden to see prisoner names?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_wardensee`
+
+
+
+From how far can the Warden see prisoner names? (Hammer Units)
+
+- Default: 200
+- Max: 1000
+- Min: 0
+- `sm_tf2jr_wardensee_distance`
+
+
+
+Can the Warden see prisoner health?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_wardensee_health`
+
+
+
+Enable background music that could possibly play with last requests?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_music_on`
+
+
+
+Volume in which background music plays. (If enabled)
+
+- Default: 0.5
+- Max: 1
+- Min: 0
+- `sm_tf2jr_music_volume`
+
+
+
+How long must players wait until they are able to Eureka Effect Teleport again? (0 to disable cooldown)
+
+- Default: 20
+- Max: 60
+- Min: 0
+- `sm_tf2jr_eureka_teleport`
+
+
+
+What admin flag do VIP players fall under? Leave blank to disable VIP perks.
+
+- Default: a **(Reserve)**
+- `sm_tf2jr_vip_flag`
+
+
+
+What admin flag do admins fall under? Leave blank to disable Admin perks.
+
+- Default: b **(Generic)**
+- `sm_tf2jr_admin_flag`
+
+
+
+Disable joining blue team for muted players?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_blue_mute`
+
+
+
+Warden markers lifetime in seconds? (0 to disable them entirely)
+
+- Default: 3
+- Max: 30
+- Min: 0
+- `sm_tf2jr_warden_markers`
+
+
+
+What type of criticals should guards get? 0 = none; 1 = mini-crits; 2 = full crits
+
+- Default: 2
+- Max: 2
+- Min: 0
+- `sm_tf2jr_criticals`
+
+
+
+What type of dead player muting should occur? 0 = no muting; 1 = red players only are muted(except VIPs); 2 = blue players only are muted(except VIPs); 3 = all players are muted(except VIPs); 4 = all red players are muted; 5 = all blue players are muted; 6 = everybody is muted. ADMINS ARE EXEMPT FROM ALL OF THESE!
+
+- Default: 6
+- Max: 6
+- Min: 0
+- `sm_tf2jr_muting`
+
+
+
+What type of living player muting should occur? 0 = no muting; 1 = red players only are muted(except VIPs); 2 = blue players only are muted(except VIPs and warden); 3 = all players are muted(except VIPs and warden); 4 = all red players are muted; 5 = all blue players are muted(except warden); 6 = everybody is muted(except warden). ADMINS ARE EXEMPT FROM ALL OF THESE!
+
+- Default: 1
+- Max: 6
+- Min: 0
+- `sm_tf2jr_live_muting`
+
+
+
+What teams can disguise, if any? (Your Eternal Reward only) 0 = no disguising; 1 = only Red can disguise; 2 = Only blue can disguise; 3 = all players can disguise
+
+- Default: 0
+- Max: 3
+- Min: 0
+- `sm_tf2jr_disguising`
+
+
+
+Delay in seconds after round start until players can toggle becoming the warden. 0 to disable delay.
+
+- Default: 0
+- Min: 0
+- `sm_tf2jr_warden_delay`
+
+
+
+Default number of times the basic last requests can be picked in a single map. 0 for no limit.
+
+- Default: 5
+- Min: 0
+- `sm_tf2jr_lr_default`
+
+
+
+How many kills in a row must a player get before the freekiller system activates? 0 to disable. (This does not affect gameplay, prints SourceBans information to admin consoles determined by "sm_tf2jr_admin_flag").
+
+- Default: 3
+- Max: 33
+- Min: 0
+- `sm_tf2jr_freekill`
+
+
+
+If "sm_tf2jr_freekill" is enabled, how are admins to be notified of a freekiller? 0 = Console message; 1 = Chat message.
+
+- Default: 0
+- Max: 1
+- Min: 0
+- `sm_tf2jr_freekill_message`
+
+
+
+Allow VIP's/admins to have autobalance immunity? (If autobalancing is enabled). 0 = disabled; 1 = VIPs only; 2 = Admins only"
+
+- Default: 1
+- Max: 2
+- Min: 0
+- `sm_tf2jr_auto_balance_immunity`
+
+
+
+Disable DemoMan's charge ability? 0 = Allow; 1 = Disable for Blue team; 2 = Disable for Red team; 3 = Disable for all
+
+- Default: 3
+- Max: 3
+- Min: 0
+- `sm_tf2jr_demo_charge`
+
+
+
+Disable Pyro airblast? (Requires TF2Attributes)
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_airblast`
+
+
+
+Disable Scout doublejump? (Requires TF2Attributes)
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_double_jump`
+
+
+
+Allow Wardens to deny the queued last request?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_warden_deny_lr`
+
+
+
+Allow Wardens to use laser pointers?
+
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_warden_laser`

@@ -24,7 +24,7 @@ Should the plugin autobalance teams?
 
 Ratio for autobalance: (Example: 0.5 = 2:4)
 
-- Default: 5
+- Default: 0.5
 - Max: 1
 - Min: 0.1
 - `sm_tf2jr_balance_ratio`

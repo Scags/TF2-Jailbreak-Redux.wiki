@@ -6,6 +6,8 @@
 
 ## [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands) ##
 
+## [ConVars](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/ConVars) ##
+
 ## [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
 
 ## [Player Methodmap](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Player-Methodmap) ##

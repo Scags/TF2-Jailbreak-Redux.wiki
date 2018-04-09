@@ -3,17 +3,20 @@ All of TF2Jail Redux's forwards are organized within a typeset. These function c
 ```c#
 typeset JBHookCB 
 {
+typeset JBHookCB
+{
 	/*
 		OnLRRoundActivate
 		OnLRRoundEnd
 		OnWardenGet
 		OnRedThink
-		OnBlueNotWardenThink
-		OnAllBlueThink
+		OnBlueThink
 		OnWardenThink
 		OnPlayerPrepped
 		OnClientInduction
 		OnVariableReset
+		OnFreedayGiven
+		OnFreedayRemoved
 	*/
 	function void (const JBPlayer Player);
 	
@@ -23,7 +26,7 @@ typeset JBHookCB
 	/*
 		OnClientTouch
 		OnPlayerJarated
-		OnUberDeployed	// Medic is Player, Patient is Victim
+		OnUberDeployed		Medic is Player, Patient is Victim
 	*/
 	function void (const JBPlayer Player, const JBPlayer Victim);
 
@@ -44,22 +47,22 @@ typeset JBHookCB
 	function void ();
 
 	//	OnMenuAdd
-	function void (Menu &menu, ArrayList array);
+	function void (const int index, int &max, char strName[32]);
+
+	//	OnPanelAdd
+	function void (const int index, char name[64]);
 
 	// 	OnManageRoundEnd
 	function void (Event event);
 
-	/* 
-		OnPanelAdd
-		OnWMenuAdd
-	*/
+	//	OnWMenuAdd
 	function void (Menu &menu);	
 
 	// 	OnLRTextHud
 	function void (char strHud[128]);
 
-	// 	OnLRPicked
-	function void (const JBPlayer Player, const int request, const int value, ArrayList &array);
+	// 	OnLRPicked			Return anything but continue to prevent setting the next iLRPresetType to index
+	function Action (const JBPlayer Player, const int index, ArrayList array);
 
 	// 	OnHurtPlayer
 	function void (const JBPlayer Victim, const JBPlayer Attacker, int damage, int custom, int weapon, Event event);
@@ -74,10 +77,19 @@ typeset JBHookCB
 	function Action (char song[PLATFORM_MAX_PATH], float &time);
 
 	/*
-		OnTimeEnd
-		OnLastGuard		Return Handled to stop "One Guard Left" message. Return Stop to not fire OnCheckLivingPlayers
-		OnLastPrisoner	Return Stop to not fire OnCheckLivingPlayers
+		OnTimeEnd			Return anything but Continue to override forcing Blue team to win
+		OnLastGuard			Return Handled to stop "One Guard Left" message. Return Stop to not fire OnCheckLivingPlayers
+		OnLastPrisoner		Return Stop to not fire OnCheckLivingPlayers
 	*/
 	function Action ();
+
+	//	OnWardenKilled		Return anything but Continue to stop "Warden has been killed" message
+	function Action (const JBPlayer Victim, const JBPlayer Attacker, Event event);
+
+	//	OnPreThink
+	function void (const JBPlayer Player, int buttons);
+
+	//	OnManageFFTimer
+	function void (float &time);
 };
 ```

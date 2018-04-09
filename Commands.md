@@ -203,7 +203,7 @@ Toggle the medic room.
 
 `sm_tm`,
 `sm_tmedic`,
-`sm_togglemedic
+`sm_togglemedic`
 
 Reload TF2Jail Redux's config file.
 

@@ -91,6 +91,12 @@ Allows the Warden to use a laser pointer by holding Reload.
 `sm_wl`
 
 
+Allows the Warden to toggle the medic room.
+
+`sm_wtm`,
+`sm_wtmedic`,
+`sm_wtogglemedic`
+
 ## Admin Commands ##
 
 All admin commands require the Generic Admin Flag except for the noted, debugging commands, which are root.
@@ -193,6 +199,12 @@ Teleport all players to their warday teleport location.
 `sm_sw`
 
 
+Toggle the medic room.
+
+`sm_tm`,
+`sm_tmedic`,
+`sm_togglemedic
+
 Reload TF2Jail Redux's config file.
 
 `sm_reloadjailcfg`
@@ -213,7 +225,6 @@ Retrieve gamemode.iLRType.
 Retrieve gamemode.iLRPresetType.
 
 `sm_ipreset`
-
 
 
 Retrieve a gamemode property value.

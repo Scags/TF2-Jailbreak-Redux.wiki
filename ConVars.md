@@ -343,3 +343,11 @@ Allow Wardens to use laser pointers?
 - Max: 1
 - Min: 0
 - `sm_tf2jr_warden_laser`
+
+
+
+Allow Wardens to toggle the medic room?
+- Default: 0
+- Max: 1
+- Min: 0
+- `sm_tf2jr_warden_toggle_medic`

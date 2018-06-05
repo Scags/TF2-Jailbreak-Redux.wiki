@@ -1,6 +1,6 @@
 # JBGameMode #
 
-### int ###
+### Properties ###
 
 State of the gameplay round
 ```c
@@ -45,8 +45,6 @@ Freeday limit while being given during the *Freeday for Others* Last Request
 ```c
 int iFreedayLimit
 ```
-
-### bool ###
 
 If SteamTools is being used
 ```c
@@ -158,11 +156,14 @@ If the LR is a VIP-only LR (not used in core)
 bool bIsVIPOnly
 ```
 
-### float ###
-
-Float in time for how long the current background song is (not used in core)
+Float in time for how long the current background song is + game time
 ```c
 float flMusicTime
+```
+
+The current warden
+```c
+JailFighter iWarden
 ```
 
 ### Function ###
@@ -184,7 +185,7 @@ void WardenExists()
 
 Cell door functionality
 ```c
-void DoorHandler(const eDoorsMode status)
+void DoorHandler(const eDoorsMode status, bool announce = false, bool fromwarden = true, bool overridefwds = false)
 ```
 ```c
 enum eDoorsMode
@@ -196,12 +197,17 @@ enum eDoorsMode
 };
 ```
 
-Find the current warden in the JailFighter instance
-```c
-JailFighter FindWarden()
-```
-
 Fire the current warden
 ```c
 void FireWarden(bool prevent = true, bool announce = true)
+```
+
+Open all of the doors on a map
+```c
+void OpenAllDoors()
+```
+
+Enable/Disable the medic room in a map
+```c
+void ToggleMedic(const bool status)
 ```

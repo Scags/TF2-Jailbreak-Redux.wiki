@@ -126,102 +126,6 @@ public native void SetValue(const char key[64], any value);
 
 ```c#
 /**
- *	Set an array into this player's StringMap
- *
- *	@param key			Key string.
- *	@param array		Array to store.
- *	@param num_items	Number of items in the array.
- *	@param replace		If false, operation will fail if the key is already set.
- *
- *	@return				True on success, false on failure.
-*/
-public native bool SetArray(const char[] key, const any[] array, int num_items, bool replace = true);
-```
-
-```c#
-/**
- *	Sets a string value in this player's StringMap, either inserting a new entry or replacing an old one.
- *
- *	@param key			Key string.
- *	@param string		String to store.
- *	@param replace		If false, operation will fail if the key is already set.
- *
- *	@return				True on success, false on failure.
-*/
-public native bool SetString(const char[] key, const char[] string, bool replace = true);
-```
-
-```c#
-/**
- *	Retrieves an array in this player's StringMap.
- *
- *	@param key			Key string.
- *	@param array		Buffer to store array.
- *	@param max_size		Maximum size of array buffer.
- *	@param size			Optional parameter to store the number of elements written to the buffer.
- *
- *	@return				True on success.  False if the key is not set, or the key is set 
- *						as a value or string (not an array).
-*/
-public native bool GetArray(const char[] key, any[] array, int max_size, int &size = 0);
-```
-
-```c#
-/**
- *	Retrieves a string in this player's StringMap.
- *
- *	@param key			Key string.
- *	@param string		Buffer to store value.
- *	@param max_size		Maximum size of string buffer.
- *	@param size			Optional parameter to store the number of bytes written to the buffer.
- *
- *	@return				True on success.  False if the key is not set, or the key is set 
- *						as a value or array (not a string).
-*/
-public native bool GetString(const char[] key, char[] string, int max_size, int &size = 0);
-```
-
-```c#
-/**
- *	Removes a key entry from this player's StringMap.
- *
- *	@param key			Key string.
- *
- *	@return				True on success, false if the value was never set.
-*/
-public native bool Remove(const char[] key);
-```
-
-```c#
-/**
- *	Clears all entries from this player's StringMap.
- *
- *	@noreturn
-*/
-public native void Clear();
-```
-
-```c#
-/**
- *	Create a snapshot of this player's StringMap's keys. See StringMapSnapshot.
- *
- *	@return 			Handle to key SnapShot.
-*/
-public native StringMapSnapshot Snapshot();
-```
-
-```c#
-/**
- *	Retrieves the number of elements in this player's StringMap.
-*/
-property int Size
-{
-	public native get();
-}
-```
-
-```c#
-/**
  *	Creates and spawns a weapon to a player.
  *
  *	@param name 		Entity name of the weapon being spawned (Cannot be a wearable).
@@ -490,7 +394,7 @@ native void JBGameMode_ManageCells(const eDoorsMode status);
  *	@return 				The current warden.
  *
 */
-native int JBGameMode_FindWarden();
+native int JBGameMode_Warden();
 ```
 
 ```c#

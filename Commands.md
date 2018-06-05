@@ -210,7 +210,7 @@ Reload TF2Jail Redux's config file.
 `sm_reloadjailcfg`
 
 
-### Root Commands ###
+### Debugging Commands ###
 
 Set gamemode.iLRPresetType.
 
@@ -247,6 +247,6 @@ arrLRS.Length.
 `sm_lrlen`
 
 
-Reset all plug-in global variables.
+Reset all plug-in global variables. (ROOT)
 
 `sm_jailreset`

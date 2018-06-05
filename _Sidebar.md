@@ -4,9 +4,8 @@
 ##### [VSH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#vsh-sub-plugin-installation) #####
 ##### [PH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#ph-sub-plugin-installation) #####
 # [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) #
-# [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands) #
 # [ConVars](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/ConVars) #
-# [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands)
+# [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands) #
 ##### [Regular Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands#regular-commands)
 ##### [Admin Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands#admin-commands)
 # [Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests) #

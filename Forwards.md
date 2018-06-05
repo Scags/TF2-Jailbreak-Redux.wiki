@@ -4,8 +4,7 @@ All of TF2Jail Redux's forwards are organized within a typeset. These function c
 typeset JBHookCB
 {
 	/*
-		OnLRRoundActivate
-		OnLRRoundEnd
+		OnManageRoundStartPlayer
 		OnWardenGet
 		OnRedThink
 		OnBlueThink
@@ -18,7 +17,10 @@ typeset JBHookCB
 	*/
 	function void (const JBPlayer Player);
 	
-	//	OnPlayerSpawned
+	/*
+		OnPlayerSpawned
+		OnManageRoundEndPlayer
+	*/
 	function void (const JBPlayer Player, Event event);
 
 	/*
@@ -50,7 +52,7 @@ typeset JBHookCB
 	//	OnPanelAdd
 	function void (const int index, char name[64]);
 
-	// 	OnManageRoundEnd
+	//	OnManageRoundEnd
 	function void (Event event);
 
 	//	OnWMenuAdd
@@ -59,11 +61,11 @@ typeset JBHookCB
 	// 	OnLRTextHud
 	function void (char strHud[128]);
 
-	// 	OnLRPicked			Return anything but continue to prevent setting the next iLRPresetType to index
+	// 	OnLRPicked			Return anything but Continue to prevent setting the next iLRPresetType to index
 	function Action (const JBPlayer Player, const int index, ArrayList array);
 
 	// 	OnHurtPlayer
-	function void (const JBPlayer Victim, const JBPlayer Attacker, int damage, int custom, int weapon, Event event);
+	function void (const JBPlayer Victim, const JBPlayer Attacker, Event event);
 
 	// 	OnHookDamage
 	function Action (const JBPlayer Victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom);
@@ -71,13 +73,17 @@ typeset JBHookCB
 	//	OnWMenuSelect
 	function void (const JBPlayer Player, const char[] index);
 
-	// OnPlayMusic
+	//	OnPlayMusic
 	function Action (char song[PLATFORM_MAX_PATH], float &time);
 
 	/*
 		OnTimeEnd			Return anything but Continue to override forcing Blue team to win
 		OnLastGuard			Return Handled to stop "One Guard Left" message. Return Stop to not fire OnCheckLivingPlayers
 		OnLastPrisoner		Return Stop to not fire OnCheckLivingPlayers
+		OnDoorsOpen 		Return anything but Continue to not fire
+		OnDoorsClose 		Return anything but Continue to not fire
+		OnDoorsLock 		Return anything but Continue to not fire
+		OnDoorsUnlock 		Return anything but Continue to not fire
 	*/
 	function Action ();
 
@@ -89,5 +95,8 @@ typeset JBHookCB
 
 	//	OnManageFFTimer
 	function void (float &time);
+
+	//	OnManageTimeLeft
+	function void (int &time);
 };
 ```

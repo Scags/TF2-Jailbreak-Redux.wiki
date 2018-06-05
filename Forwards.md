@@ -4,7 +4,7 @@ All of TF2Jail Redux's forwards are organized within a typeset. These function c
 typeset JBHookCB
 {
 	/*
-		OnManageRoundStartPlayer
+		OnRoundStartPlayer
 		OnWardenGet
 		OnRedThink
 		OnBlueThink
@@ -19,7 +19,7 @@ typeset JBHookCB
 	
 	/*
 		OnPlayerSpawned
-		OnManageRoundEndPlayer
+		OnRoundEndPlayer
 	*/
 	function void (const JBPlayer Player, Event event);
 
@@ -41,7 +41,7 @@ typeset JBHookCB
 
 	/*
 		OnDownloads
-		OnManageRoundStart
+		OnRoundStart
 		OnCheckLivingPlayers
 	*/
 	function void ();
@@ -52,13 +52,13 @@ typeset JBHookCB
 	//	OnPanelAdd
 	function void (const int index, char name[64]);
 
-	//	OnManageRoundEnd
+	//	OnRoundEnd
 	function void (Event event);
 
 	//	OnWMenuAdd
 	function void (Menu &menu);	
 
-	// 	OnLRTextHud
+	// 	OnHudShow
 	function void (char strHud[128]);
 
 	// 	OnLRPicked			Return anything but Continue to prevent setting the next iLRPresetType to index
@@ -67,7 +67,7 @@ typeset JBHookCB
 	// 	OnHurtPlayer
 	function void (const JBPlayer Victim, const JBPlayer Attacker, Event event);
 
-	// 	OnHookDamage
+	// 	OnTakeDamage
 	function Action (const JBPlayer Victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom);
 
 	//	OnWMenuSelect
@@ -93,10 +93,10 @@ typeset JBHookCB
 	//	OnPreThink
 	function void (const JBPlayer Player, int buttons);
 
-	//	OnManageFFTimer
+	//	OneFFTimer
 	function void (float &time);
 
-	//	OnManageTimeLeft
+	//	OnTimeLeft
 	function void (int &time);
 };
 ```

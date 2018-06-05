@@ -151,9 +151,29 @@ If the current LR is a warday
 bool bIsWarday
 ```
 
-If the LR is a VIP-only LR (not used in core)
+If a warden marker exists
 ```c
-bool bIsVIPOnly
+bool bMarkerExists
+```
+
+If player owned buildings are allowed
+```c
+bool bAllowBuilding
+```
+
+When the warden is killed, there is no announcement
+```c
+bool bSilentWardenKills
+```
+
+If plugin muting is disabled
+```c
+bDisableMuting
+```
+
+If killspree/freekiller notifications are one
+```c
+bool bDisableKillSpree
 ```
 
 Float in time for how long the current background song is + game time

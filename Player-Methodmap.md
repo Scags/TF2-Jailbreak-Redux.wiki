@@ -1,6 +1,21 @@
 
 ### Properties ###
 
+Constructor
+```c
+JailFighter(const int ind)
+```
+
+Static constructor for User ids
+```c
+static JailFighter OfUserId(const int userid)
+```
+
+Static constructor for the `any` tag
+```c
+static JailFighter Of(const any thing)
+```
+
 Player as a client
 
 ```c

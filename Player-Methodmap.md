@@ -1,5 +1,5 @@
 
-### int ###
+### Properties ###
 
 Player as a client
 
@@ -7,10 +7,14 @@ Player as a client
 int index
 ```
 
-
 Player userid
 ```c
 int userid
+```
+
+Player's StringMap
+```c
+StringMap hMap
 ```
 
 If a player is able to type out their custom LR
@@ -22,8 +26,6 @@ Player kill count
 ```c
 int iKillCount
 ```
-
-### bool ###
 
 If player is muted by plugin
 ```c
@@ -55,9 +57,9 @@ If a player is currently the Horseless Headless Horsemann
 bool bIsHHH
 ```
 
-*Cookie*; If a player has their background music toggled off (not used in core)
+If a player is rocket/sticky jumping
 ```c
-bool bNoMusic
+bool bInJump
 ```
 
 If a player can teleport with the Eureka Effect
@@ -65,7 +67,15 @@ If a player can teleport with the Eureka Effect
 bool bUnableToTeleport
 ```
 
-### float ###
+If a player is currently using the warden's laser pointer
+```c
+bool bLasering
+```
+
+*Cookie*; If a player has their background music toggled off (not used in core)
+```c
+bool bNoMusic
+```
 
 Player's speed (not used in core)
 ```c
@@ -184,21 +194,6 @@ Terminate a player from being the HHHJr
 void UnHorsemann()
 ```
 
-Equip a player as a member from Red team
-```c
-void RedEquip()
-```
-
-Equip a player as a member from Blue team
-```c
-void BlueEquip()
-```
-
-Initialize a player and reset their JailFighter attributes
-```c
-void Init_JB()
-```
-
 Teleport a player to either a warday or freeday position
 ```c
 void TeleportToPosition(const int location)
@@ -212,4 +207,14 @@ void ListLRS()
 Set a player's custom model
 ```c
 void SetCustomModel(const char[] model)
+```
+
+Give a player the warden menu
+```c
+void WardenMenu()
+```
+
+Do a wall climb
+```c
+void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
 ```

@@ -351,3 +351,18 @@ Allow Wardens to toggle the medic room?
 - Max: 1
 - Min: 0
 - `sm_tf2jr_warden_toggle_medic`
+
+
+
+Time in seconds to display the chat advertisement. 0 to disable.
+- Defaul: 540
+- Min: 0
+- `sm_tf2jr_advertisement`
+
+
+
+Warn the warden before they turn on Collisions/FF?
+- Default: 1
+- Max: 1
+- Min: 0
+- `sm_tf2jr_warden_cvwarn`

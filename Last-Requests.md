@@ -54,12 +54,12 @@ Now we can use our last request integer to be used in all kinds of functions suc
 
 Right below the enum we see another define. This is the maximum integer that the last request number can go to. We have it set to TinyRound which is also 7, so in turn we have 7 maximum last requests. The define's main purpose is the "Random Last Request" being able to grab a random integer between "FreedaySelf" and your new LR.
 ```cpp
-#define LRMAX		TinyRound + (g_hPluginsRegistered.Length) // Ignore g_hPluginsRegistered.Length. It has to do with sub-plugins
+#define LRMAX		TinyRound + (hPlugins.Length) // Ignore hPlugins.Length. It has to do with sub-plugins
 ```
 
 If you need to test your last request without allowing it to be selected by regular players, don't increase the maximum and don't add it to the menu or strLRNames[](which we'll get to later).
 
-The arrLRs[] array manages the count and pick each time the last request is selected. Ignore it
+The arrLRs ArrayList manages the count and pick each time the last request is selected. Ignore it.
 
 Move straight to the next array, `strLRNames[]` then name your lr whatever you want it to be (within 128 characters).
 ```c#
@@ -73,21 +73,67 @@ Below that is `ManageDownloads()` where downloads happen. If we wish to use a so
 	PrecacheSound(TinySound, true);
 ```
 
-Simple enough. Now there is `LRMapStartVariables()` which will turn all of the numbers in the  `arrLRs[]` array to zero, resetting our LR choose count to 0 when the map starts. Since it uses LRMAX, we can ignore this again.
-
-The next two functions don't apply to TinyRound, so let's skip down to `AddLRToMenu()` IF and only if we want to change the maximum times that the last request can be chosen for the map.
-```cpp
+Simple enough. In the next function, we state what is shown on the HUD during the round, switch statements make our lives easier.
+```c#
 ...
-        for (int i = 0; i < sizeof(strLRNames); i++) // We loop through our entirety of LRs. < 'sizeof(strLRNames)` is "almost" equal to LRMAX, keep it as is
-	{ // This is just in case you don't want your LR to be the default '5' maximum picks per map
-		max = LR_DEFAULT;	// LR_DEFAULT is defined as 5
-		->if (i == TinyRound)	// Do something like this
-			->max = 3;
-		value = arrLRS.Get(i); // Get the proper count of the LR
-		Format(strName, sizeof(strName), "%s (%i/%i)", strLRNames[i][0], value, max); // Our max would be 3, placing that number as the maximum when seen on the LR menu
-		IntToString(i, strID, sizeof(strID)); 
-		menu.AddItem(strID, strName, value >= max ? ITEMDRAW_DISABLED : ITEMDRAW_DEFAULT); // Disables the LR selection if the maximum is too high
+	case HHHDay:		strcopy(strHudName, sizeof(strHudName), "Headless Horsemann Day");
+	->case TinyRound:		strcopy(strHudName, sizeof(strHudName), "Tiny Round");
+	// If you don't want any HUD to show, ignore the function and the HUD will not appear
+...
+```
+
+The functions we'll be heading to next apply to gameplay. 
+`ManageRoundStart()`
+```c#
+...
+	case TinyRound:
+	{
+		EmitSoundToAll(TinySound);
+		CPrintToChatAll("{burlywood} SuperSmall for everyone activated.");
+		gamemode.bIsWardenLocked = true; // TinyRound is a free for all, so no warden needed
 	}
+...
+```
+
+`ManageRoundStartPlayer()`
+```c#
+	case TinyRound:SetEntPropFloat(client, Prop_Send, "m_flModelScale", 0.3);
+```
+
+`ManageRoundEnd()`
+```c#
+	case TinyRound:SetPawnTimer(ResetModelProps, 1.0, base.index);
+	// SetPawnTimer is just a timer with a custom callback
+```
+
+`ManageCells()`
+```c#
+	case FreedayAll, 
+		->TinyRound // You can add multiple lrs to the same case in a switch statement
+		:gamemode.DoorHandler(OPEN); // OPEN the cells
+```
+
+`ManageFFTimer()`
+```c#
+	case 
+		HHHDay, 
+		->TinyRound
+	:time = 10.0; // After 10 seconds, FF is turned on
+```
+
+We've finished gameplay management, now we can head down a good ways to some more backend functionality. To `AddLRToMenu()`
+
+This is optional, but you can change the maximum pick count for an lr per map.
+```c#
+	for (i = 0; i <= len; i++)
+	{
+		max = def; // CVar value, which is default 5
+		disabled = ITEMDRAW_DEFAULT;
+		strValue[0] = '\0';
+		strName[0] = '\0';
+		// if (i == TinyRound)	// If you want a certain last request to have a different max, do something like this
+			// max = 3;
+		Call_OnMenuAdd(i, max, strName);
 ...
 ```
 
@@ -102,77 +148,13 @@ Next we need to add a small description of our LR to the "!listlrs" command. Thi
 Now we get to handle what happens when someone selects TinyRound for a last request. Do as the following:
 ```c
 ...
-	->case TinyRound:
-	{
-		if (!CheckSet(client, value, LR_DEFAULT)) // CheckSet: Checks to see if the LR count for the map is above its maximum. 
-		// It would be obvious to keep it the same number as the 'iMax' from earlier. 
-		// This is for safety because yaknow, bugs happen
-		// 'value' is the number of times the LR has been picked this map, handled in our ArrayList
-			return; // If it's above the max, 'return' so we don't fire the code below this
-		CPrintToChatAll("{red}[JailRedux]{tan} %N has chosen {default}Super Small{tan} for everyone.", client); // Now we print to everyone's chat box what LR they have selected
-		gamemode.iLRPresetType = TinyRound; // Set the preset number to TinyRound. Then when the round resets, the 'gamemode.iLRType' which we switch every other function will become TinyRound, allowing us to fire all of those functions.
-		arrLRS.Set( request, value+1 ); // +1 to the array count
-	}
-...
-```
-
-Next we have `ManageHUDText()`, which is obviously the HUD that is shown on your screen. We need to make it show up as our LR name.
-```cpp
-...
-		->case TinyRound: strcopy(strHudName, sizeof(strHudName), "Tiny Round"); // If you don't want a HUD text, skip the function. The HUD will be blank
-...
-```
-
-The next function is `OnLRActivate()` which obviously happens when the round starts but has every living client contained in it. We're introduced to a `switch` statement which only "fires" code when that certain LR integer is active for the next round. Our LR integer is 7, which is also TinyRound, keeping the enum handy. Add the "case" below all of the other cases for organization, but keep it above "default" statement always.
-```cpp
-...
-		->case TinyRound:SetEntPropFloat(client, Prop_Send, "m_flModelScale", 0.3); // m_flModelScale is, obviously, the scale of a client's model. Thus we make it tiny
-...
-```
-
-Now we're going to go through the function that fires on round start again. This time there are no players so we don't do the set the same global or gamemode "property" a bunch of times for every player in the loop. We do another `switch` statement and we'll continue to do so for almost all of the remaining functions.
-```cpp
-...
-	->case TinyRound:
-	{
-		EmitSoundToAll(TinySound); // We get to use our sound
-		CPrintToChatAll("{tan} SuperSmall for everyone activated.");
-		gamemode.bIsWardenLocked = true; // We don't need a warden for this sweet LR
-	}
-...
-```
-
-We now have `ManageRoundEnd()` which just handles the end of a round. We don't want people to magically because normal sized again, so we set a timer to delay that for a bit.
-```cpp
-...
-	->case TinyRound:SetPawnTimer(ResetModelProps, 1.0, player.index); // SetPawnTimer() is just a simple, non-repeating timer function that we have in our arsenal. player.index is the client's index. 
-	// The ResetModelProps() function just sets the model scale back to 1.0, easy stuff
-...
-```
-We get to skip around and go back in time to `ManageFFTimer()` where the Friendly-Fire functionality is, of course, managed. So we get to use the handy dandy SetPawnTimer() again to set a delay to turn on Friendly-Fire.
-```cpp
-...
-		->case 
-		HHHDay, // You can use more than one enum value per case statement, separate them with commas
-		TinyRound
-		:SetPawnTimer(EnableFFTimer, 10.0, gamemode.iRoundCount); // We have gamemode.iRoundCount as our value in this function in case the round ends prematurely, and FF could be turned on at the next round. 
-...
-```
-
-The next function that we need is `ManageCells()` which is our door functionality on round start. You could have done this under `OnManageRoundStart()` but this is more organized per LR. You have the choice of OPEN, CLOSE, LOCK (which is not recommended as cell doors only become unlocked through admin commands or when the round restarts), or UNLOCK.
-```cpp
-...
-                        case FreedayAll, // You can have your case stretch over multiple lines with multiple LRs doing the same thing. Like shown.
-			->TinyRound, 
-			HHHDay, 
-			Warday
-			:gamemode.DoorHandler(OPEN);
-		default: {	}
+	case TinyRound:		CPrintToChatAll("{crimson}[TF2Jail]{burlywood} %N has chosen {default}Super Small{burlywood} for everyone.", client);
+	// Everything else is handled. You can add other custom code obviously.
 ...
 ```
 
 That's it, our completed last request. 
-There are several other functions included in jailhandler, all of which have a good grasp of gamemode functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 
+There are several other functions included in jailhandler, all of which have a good grasp of gamemode, warden, and backend functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 
 
 # Sub Plugin Introduction #
 So you've decided to create a last request, but you don't want to clunk up jailhandler.sp with all of the code that's involved with it. Introducing TF2Jail Redux's sub-plugin LR modules!
@@ -192,77 +174,98 @@ This is entirely optional, but if you want to have your own methodmap that deriv
 ```c#
 methodmap JailBoss < JBPlayer
 {	// Here we inherit all of the properties and functions that we made as natives
-	public JailBoss (const int q, bool userid=false)
-	{ return view_as< JailBoss >( JBPlayer(q, userid) ); }
-
-	property int iUberTarget 
+	public JailBoss( const int q )
 	{
-		public get() 				{ return this.GetProperty("iUberTarget"); }
-		public set(const int i) 	{ this.SetProperty("iUberTarget", i); }
+		return view_as< JailBoss >(JBPlayer(q));
 	}
-	property int iHealth 
+	public static JailBoss OfUserId( const int id )
 	{
-		public get() 				{ return this.GetProperty("iHealth"); }
-		public set(const int i) 	{ this.SetProperty("iHealth", i); }
+		return view_as< JailBoss >(JBPlayer.OfUserId(id));
+	}
+	public static JailBoss Of( const JBPlayer player )
+	{
+		return view_as< JailBoss >(player);
+	}
+
+	property int iUberTarget
+	{	// And then add new ones that we need
+		public get() 				{ return this.GetValue("iUberTarget"); }
+		public set( const int i ) 	{ this.SetValue("iUberTarget", i); }
+	}
+	property int iHealth
+	{
+		public get() 				{ return this.GetValue("iHealth"); }
+		public set( const int i ) 	{ this.SetValue("iHealth", i); }
+	}
+	property bool bInJump	// You can also get/set properties that are in the core plugin
+	{
+		public get() 				{ return this.GetValue("bInJump"); }
+		public set( const bool i ) 	{ this.SetValue("bInJump", i); }
 	}
 ...
 ```
 
 Fairly simple, all we're doing is getting and setting properties to the internal `hPlayerFields` stringmap.
 
-Next, create a function called `OnAllPluginsLoaded()` and register your sub-plugin with TF2JR in order to allow it to use the hooking system:
+Next, register your sub-plugin via native, and hook into the forwards that you need. This can happen either `OnPluginStart()` or `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it!
 
 ```c#
-/** Loading LR sub-plugins HAS TO HAPPEN OnAllPluginsLoaded() to assure that TF2Jail_Redux loads first **/
-//int JBVSHIndex;	// TODO, add a Forwards check to make sure proper sub-plugin is being hooked; hence the JBVSHIndex int
 public void OnAllPluginsLoaded()
 {
 	TF2JailRedux_RegisterPlugin("LRModule_VSH");
-	CheckJBHooks();	// We need to make sure that we're hooked properly
+	gamemode = JBGameMode();
+	CheckJBHooks();
 }
 ```
-
-Congratulations, you can now use all of the fancy forwards that the plugin supplies.
-
-Now we want to make sure that we hooked properly onto the plugin. So move on down and call the function:
 ```c#
 public void CheckJBHooks()
 {
-	if (!JB_HookEx(OnLRRoundActivate, fwdOnLRRoundActivate))
-		LogError("Error Loading OnLRRoundActivate Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnManageRoundStart, fwdOnManageRoundStart))
-		LogError("Error Loading OnManageRoundStart Forwards for JB VSH Sub-Plugin!");
-	if (!JB_HookEx(OnLRRoundEnd, fwdOnLRRoundEnd))
-		LogError("Error Loading OnLRRoundEnd Forwards for JB VSH Sub-Plugin!");
+	if (!JB_HookEx(OnDownloads, fwdOnDownloads))
+		LogError("Failed to load OnDownloads forwards for JB VSH Sub-Plugin!");
+	if (!JB_HookEx(OnRoundStartPlayer, fwdOnRoundStartPlayer))
+		LogError("Failed to load OnRoundStartPlayer forwards for JB VSH Sub-Plugin!");
+	if (!JB_HookEx(OnRoundStart, fwdOnRoundStart))
+		LogError("Failed to load OnRoundStart forwards for JB VSH Sub-Plugin!");
 	// And of course do this for all of the forwards you need
 ...
 ```
 
-The last step in the sub-plugin is easy, we just do what we would normally do with any other function, but we're hooked onto to the forwards!
+Most importantly, you need to pick a last request index to operate under, making a cvar would be ideal. And you should ALWAYS check to make sure that the forward isn't calling for another last request index.
+```c#
+int JBVSHIndex;
+public void OnConfigsExecuted()
+{	// Considering you can just check the iLRType property, this is easier rather than pushing the type for each forward
+	JBVSHIndex = JBVSH[ThisPlugin].IntValue;
+}
+public void OnTypeChanged(ConVar convar, const char[] oldValue, const char[] newValue)
+{	// Also adding a change hook
+	JBVSHIndex = StringToInt(newValue);
+}
+#define NotVSH 				( gamemode.GetProperty("iLRType") != (JBVSHIndex) )
+// Macros make life easier, so hush it macro-haters
+```
 
 ```c#
-public void fwdOnLRRoundActivate(const JBPlayer player)
-{ // OUR gamemode.iLRType IS 13! IF WE DON'T ADD THIS CHECK THEN THESE FUNCTIONS WILL ALWAYS FIRE WHEN THE FORWARD IS CALLED!!
-	if (!JBVSH[Enabled].BoolValue || JBGameMode_GetProperty("iLRType") != 13)
+public void fwdOnRoundStartPlayer(const JBPlayer Player)
+{
+	if (!JBVSH[Enabled].BoolValue || NotVSH) // If not our index, return
 		return;
+	// Code away!
 ...
 ```
 
-The global ArrayList `arrLRS` handles the count of each last request in the core plugin. But we have to add to it whenever our LR is selected. So under that forward do as below
-```c#
-public void fwdOnLRPicked(const JBPlayer player, const int selection, const int value, ArrayList & arrLRS)
-{
-	if (!JBVSH[Enabled].BoolValue || selection != 13) // Do our check as usual, but it's the index of 'selection'
-		return;
+Now you can do anything you want, but you're hooked onto to the forwards! Thus you already have an instance of JBPlayer passed as a parameter in most forwards, and we detect when certain events happen during gameplay.
 
-	if (value >= JBVSH[PickCount].IntValue) // Shouldn't ever happen but we keep it just in case
-	{
-		CPrintToChat(player.index, "{red}[JailRedux]{tan} This LR has been picked the maximum amount of times for this map.");
-		player.ListLRS(); // Use our native
-		return;
-	}
-	CPrintToChatAll("{red}[JailRedux]{tan} %N has decided to play a round of {default}Versus Saxton Hale{tan}.", player.index);
-	arrLRS.Set( selection, value+1 ); // We passed our ArrayList by ref so we can set it's values in the core plugin
+There are also the "necessity" forwards. Not using them wouldn't even let the lr occur. They are `OnLRPicked` and `OnMenuAdd`.
+
+The global ArrayList `arrLRS` handles the count of each last request in the core plugin. So we don't have to do anything fancy. However if you DO want to do something fancy, it's passed as a parameter during lr menu selection.
+```c#
+public Action fwdOnLRPicked(const JBPlayer Player, const int selection, ArrayList arrLRS)
+{
+	if (JBVSH[Enabled].BoolValue && selection == JBVSHIndex)
+		CPrintToChatAll("{crimson}[TF2Jail]{burlywood} %N has decided to play a round of {default}Versus Saxton Hale{burlywood}.", Player.index);
+
+	return Plugin_Continue; // Returning anything but Plugin_Continue will reject the LR selection
 }
 ```
 Sub-plugins are just about solo-ifiable as their own plugin without having to touch the core plugin unless you want hyper specific exceptions and whatnot.

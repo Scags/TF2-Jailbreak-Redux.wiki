@@ -159,7 +159,7 @@ There are several other functions included in jailhandler, all of which have a g
 # Sub Plugin Introduction #
 So you've decided to create a last request, but you don't want to clunk up jailhandler.sp with all of the code that's involved with it. Introducing TF2Jail Redux's sub-plugin LR modules!
 
-We'll be using code from the VSH sub-plugin to help you write your sweet new LR.
+We'll be using code from the VSH sub-plugin to help you write your sweet new LR. However, there is a [sub-plugin template](https://github.com/Scags/TF2-Jailbreak-Redux/blob/master/sourcemod/scripting/LRModuleTemplate.sp) you can use that supplies functions and methods required in all sub-plugin LR creation.
 
 Hopefully you have at least some prior SourcePawn experience, otherwise you may have a tough time getting things to work.
 
@@ -202,8 +202,18 @@ methodmap JailBoss < JBPlayer
 
 Fairly simple, all we're doing is getting and setting properties to the internal `hPlayerFields` stringmap. All of the properties found in the core plugin are wrapped in tf2jailredux.inc.
 
-The core StringMap and Gamemode methodmap can be shared across sub-plugins. Constructing the `JBGameMode` methodmap allows you to access the core StringMap. Much like the JBPlayer methodmap, properties found in the core plugin are already preset, but if you need new properties or methods, you can make a derived methodmap, then construct from there.
+The core StringMap and Gamemode methodmap can be shared across sub-plugins. Constructing the `JBGameMode` methodmap allows you to access the core StringMap. Much like the `JBPlayer` methodmap, properties found in the core plugin are already preset, but if you need new properties or methods, you can make a derived methodmap, then construct from there.
 
+```c#
+methodmap MyGameMode < JBGameMode
+{
+	public MyGameMode()
+	{	// Don't forget to use the 'new' keyword when constructing
+		return view_as< MyGameMode >(new JBGameMode);
+	}
+	property int iMyInt
+...
+}
 Next, register your sub-plugin via native, and hook into the forwards that you need. This can happen either `OnPluginStart()` or `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it!
 
 ```c#

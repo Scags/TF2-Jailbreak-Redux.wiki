@@ -197,15 +197,12 @@ methodmap JailBoss < JBPlayer
 		public get() 				{ return this.GetValue("iHealth"); }
 		public set( const int i ) 	{ this.SetValue("iHealth", i); }
 	}
-	property bool bInJump	// You can also get/set properties that are in the core plugin
-	{
-		public get() 				{ return this.GetValue("bInJump"); }
-		public set( const bool i ) 	{ this.SetValue("bInJump", i); }
-	}
 ...
 ```
 
-Fairly simple, all we're doing is getting and setting properties to the internal `hPlayerFields` stringmap.
+Fairly simple, all we're doing is getting and setting properties to the internal `hPlayerFields` stringmap. All of the properties found in the core plugin are wrapped in tf2jailredux.inc.
+
+The core StringMap and Gamemode methodmap can be shared across sub-plugins. Constructing the `JBGameMode` methodmap allows you to access the core StringMap. Much like the JBPlayer methodmap, properties found in the core plugin are already preset, but if you need new properties or methods, you can make a derived methodmap, then construct from there.
 
 Next, register your sub-plugin via native, and hook into the forwards that you need. This can happen either `OnPluginStart()` or `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it!
 

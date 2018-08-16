@@ -12,4 +12,24 @@ Like the text node, the map config is almost exactly alike the original config, 
 
 Failing to set up a proper warday config upon the usage of the last request would still work but prisoners would spawn in their cells while the guards would remain in armory (which is the the common spawn area for guards).
 
-In order to get coordinates for a certain map, consult [this](https://forums.alliedmods.net/showthread.php?t=249606) plugin. And when you do get your coordinates, and you round your numbers, **round up** on your Y axis else you run the chance that your server gets teleported into the floor which would be catastrophic :^).
+In order to get coordinates for a certain map, consult [this](https://forums.alliedmods.net/showthread.php?t=249606) plugin. And when you do get your coordinates, and you round your numbers, **round up** on your Z axis else you run the chance that your server gets teleported into the floor which would be catastrophic :^).
+
+# Weapon Blocker #
+If you are using the weaponblocker, note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
+```
+"TF2JailRedux_WeaponBlocker"
+{
+	// These REQUIRE indexes found in https://wiki.alliedmods.net/Team_Fortress_2_Item_Definition_Indexes
+	"Red Team"
+	{
+		"0"	"44"	// Sandman
+		"1"	"1101"	// BASE Jumper
+	}
+	// Unfortunately, if you need to block weapons for both teams, you have to place it under both. Them's the rules
+	"Blue Team"
+	{
+		"0"	"44"
+		"1"	"1101"
+	}
+}
+```

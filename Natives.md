@@ -30,12 +30,14 @@ native bool TF2JailRedux_RegisterPlugin();
 native bool TF2JailRedux_UnRegisterPlugin();
 ```
 
+```c#
 /**
  *	Retrieve the calling plugin's LR index
  *
  *	@return 				LR index of this plugin if it is registered. 0 otherwise.
 */
 native int TF2JailRedux_LRIndex();
+```
 
 ```c#
 /**

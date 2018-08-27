@@ -214,12 +214,14 @@ methodmap MyGameMode < JBGameMode
 	property int iMyInt
 ...
 }
-Next, register your sub-plugin via native, and hook into the forwards that you need. This can happen either `OnPluginStart()` or `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it!
+
+Next, register your sub-plugin via native, and hook into the forwards that you need. This happens `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime, but after TF2Jail_Redux loads. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it! But there is a way to detect this, check the bottom of this page to see.
 
 ```c#
+int JBVSHIndex;
 public void OnAllPluginsLoaded()
 {
-	TF2JailRedux_RegisterPlugin("LRModule_VSH");
+	JBVSHIndex = TF2JailRedux_RegisterPlugin("LRModule_VSH");
 	gamemode = JBGameMode();
 	CheckJBHooks();
 }
@@ -240,15 +242,7 @@ public void CheckJBHooks()
 Most importantly, you need to pick a last request index to operate under, making a cvar would be ideal. And you should ALWAYS check to make sure that the forward isn't calling for another last request index.
 ```c#
 int JBVSHIndex;
-public void OnConfigsExecuted()
-{	// Considering you can just check the iLRType property, this is easier rather than pushing the type for each forward
-	JBVSHIndex = JBVSH[ThisPlugin].IntValue;
-}
-public void OnTypeChanged(ConVar convar, const char[] oldValue, const char[] newValue)
-{	// Also adding a change hook
-	JBVSHIndex = StringToInt(newValue);
-}
-#define NotVSH 				( gamemode.GetProperty("iLRType") != (JBVSHIndex) )
+#define NotVSH 				( !JBVSHIndex || gamemode.GetProperty("iLRType") != (JBVSHIndex) )
 // Macros make life easier, so hush it macro-haters
 ```
 
@@ -276,5 +270,37 @@ public Action fwdOnLRPicked(const JBPlayer Player, const int selection, ArrayLis
 }
 ```
 Sub-plugins are just about solo-ifiable as their own plugin without having to touch the core plugin unless you want hyper specific exceptions and whatnot.
+
+#### The Technical Stuff ####
+
+Late loading is hell for both core and sub-plugins, but there is a way to detect and circumvent errors. The below code is used in both PH and VSH. It is useful for developers, but not required.
+
+```c#
+int JBVSHIndex;
+public void OnAllPluginsLoaded()
+{
+	JBVSHIndex = TF2JailRedux_RegisterPlugin("LRModule_VSH"); // Grab index
+	gamemode = new JBGameMode(); // Latch onto hale. Handle can become nulled if TF2JailRedux unloads, so be wary
+	LoadJBHooks(); // Forward hook
+}
+
+public void OnPluginEnd()
+{
+	if (LibraryExists("TF2Jail_Redux")) // If TF2JailRedux is still loaded
+		TF2JailRedux_UnRegisterPlugin("LRModule_VSH"); // Unregister
+}
+
+public void OnLibraryRemoved(const char[] name)
+{
+	if (!strcmp(name, "TF2Jail_Redux", false)) // TF2JailRedux unloaded, can't unregister, so false-ify the index
+		JBVSHIndex = 0;
+}
+
+public void OnLibraryAdded(const char[] name)
+{
+	if (!strcmp(name, "TF2Jail_Redux", false)) // Rinse and repeat
+		OnAllPluginsLoaded();
+}
+```
 
 Congratulations, you have successfully used TF2JR's natives and forwards to their ability!

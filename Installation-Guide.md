@@ -31,5 +31,8 @@ In order to use the new model, open TF2JailLRModule_VSH.sp, and go to line 13 an
 # PH Sub-Plugin Installation #
 The Prophunt sub-plugin doesn't have as many dependencies as the VSH one, but still requires sounds and config data. Direct download to game sounds are found [here](https://github.com/powerlord/sourcemod-prophunt/releases/download/v3.2.1/PHSoundPack.zip). Only one data/ cfg is required, prop_common.cfg which is found in [this](https://forums.alliedmods.net/attachment.php?attachmentid=146505&d=1441898056) pack download.
 
+# Teambans Installation #
 
-And that's it, both plugins should function together and be integrated within gameplay without error.
+In order to be able to use teambans, you must edit your databases.cfg, this can be found in the [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) subsection. Be sure to edit the CVars to set the proper database entry.
+
+Reminder that this teambans plugin **is strictly SQL and does not use cookies**.

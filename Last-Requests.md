@@ -54,7 +54,7 @@ Now we can use our last request integer to be used in all kinds of functions suc
 
 Right below the enum we see another define. This is the maximum integer that the last request number can go to. We have it set to TinyRound which is also 7, so in turn we have 7 maximum last requests. The define's main purpose is the "Random Last Request" being able to grab a random integer between "FreedaySelf" and your new LR.
 ```cpp
-#define LRMAX		TinyRound + (hPlugins.Length) // Ignore hPlugins.Length. It has to do with sub-plugins
+#define LRMAX		TinyRound + (gamemode.hPlugins.Size) // Ignore the latter. It has to do with sub-plugins
 ```
 
 If you need to test your last request without allowing it to be selected by regular players, don't increase the maximum and don't add it to the menu or strLRNames[](which we'll get to later).

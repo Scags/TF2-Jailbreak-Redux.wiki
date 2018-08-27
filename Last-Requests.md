@@ -214,6 +214,7 @@ methodmap MyGameMode < JBGameMode
 	property int iMyInt
 ...
 }
+```
 
 Next, register your sub-plugin via native, and hook into the forwards that you need. This happens `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime, but after TF2Jail_Redux loads. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it! But there is a way to detect this, check the bottom of this page to see.
 

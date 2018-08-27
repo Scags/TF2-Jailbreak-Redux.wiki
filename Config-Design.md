@@ -33,3 +33,19 @@ If you are using the weaponblocker, note that you must insert weapon id's for bo
 	}
 }
 ```
+
+# Teambans #
+
+In order to use teambans, you have to set-up/own a database, and then edit databases.cfg:
+```
+	"teambans" // Or whatever you want to call it
+	{
+		"driver"			"default"
+		"host"				"123.45.678"
+		"database"			"my_db"
+		"user"				"yourusername"
+		"pass"				"yourpassword"
+	}
+```
+
+Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jbans_sqldriver'.

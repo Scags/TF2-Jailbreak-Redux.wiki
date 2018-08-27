@@ -281,7 +281,7 @@ int JBVSHIndex;
 public void OnAllPluginsLoaded()
 {
 	JBVSHIndex = TF2JailRedux_RegisterPlugin("LRModule_VSH"); // Grab index
-	gamemode = new JBGameMode(); // Latch onto hale. Handle can become nulled if TF2JailRedux unloads, so be wary
+	gamemode = new JBGameMode(); // Latch onto handle. Handle can become nulled if TF2JailRedux unloads, so be wary
 	LoadJBHooks(); // Forward hook
 }
 

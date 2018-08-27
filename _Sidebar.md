@@ -3,6 +3,7 @@
 ### [Inclusive Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#inclusive-installation) ###
 ### [VSH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#vsh-sub-plugin-installation) ###
 ### [PH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#ph-sub-plugin-installation) ###
+### [Teambans Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#teambans-installation) ###
 # [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) #
 # [ConVars](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/ConVars) #
 # [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands) #

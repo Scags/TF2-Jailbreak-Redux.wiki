@@ -1,5 +1,8 @@
 # JBGameMode #
 
+### The Technical Stuff ###
+JailGameMode is a methodmap that inherits from StringMap. (Almost) all of it's properties come from this StringMap. If you need to add a property to use, just use the other properties as a reference; but don't forget to initialize to a default in `JailGameMode.Init()`. Since JailGameMode is a Handle, it is a reference to memory, **and** it is exposed as a native (constructor). Sub-plugins are able to latch onto the JailGameMode Handle by constructing the Native methodmap JBGameMode exposed in tf2jailredux.inc. With this shared memory, you are able to get and set to every key in the core StringMap with ease.
+
 ### Properties ###
 
 State of the gameplay round

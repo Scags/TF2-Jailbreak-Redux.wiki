@@ -1,6 +1,6 @@
 Properly preparing your configs for TF2Jail is one of the most important parts of managing your Jailbreak server. Differing from the original TF2jail, there is no config for warden menu, which is hard-coded into the plugin. 
 
-There are only 2 or 3 files depending on if you are using the Weapon Blocker plugin or not, one of which controls the entire map management of the mod. They are named mapconfig.cfg and textnodes.cfg.
+There are only 3 or 4 files depending on if you are using the Weapon Blocker plugin or not, one of which controls the entire map management of the mod. They are named mapconfig.cfg and textnodes.cfg.
 
 
 # Text Node #
@@ -13,6 +13,9 @@ Like the text node, the map config is almost exactly alike the original config, 
 Failing to set up a proper warday config upon the usage of the last request would still work but prisoners would spawn in their cells while the guards would remain in armory (which is the the common spawn area for guards).
 
 In order to get coordinates for a certain map, consult [this](https://forums.alliedmods.net/showthread.php?t=249606) plugin. And when you do get your coordinates, and you round your numbers, **round up** on your Z axis else you run the chance that your server gets teleported into the floor which would be catastrophic :^).
+
+# Warden Menu #
+The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
 
 # Weapon Blocker #
 If you are using the weaponblocker, note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:

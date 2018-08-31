@@ -11,8 +11,6 @@ The scripting/ folder and it's contents are unneeded by yourself unless you have
 This is to install the plugin in its entirety, inclusive to all sub-plugins.
 To install, simply extract the sourcemod/ folder to your server's addons/ folder to place everything where it needs to be. However before the Versus Saxton Hale or Prophunt sub-plugin begin to operate, they REQUIRE server changes and additions such as sounds/models/textures/configs in order for them to operate completely.
 
-Now for plugin-specific installation
-
 
 # VSH Sub-Plugin Installation #
 The VSH sub-plugin obviously has custom sounds and models, they can be acquired [here](http://www.mediafire.com/file/i6e6breb0fuk9gb/vsh_resources.zip).

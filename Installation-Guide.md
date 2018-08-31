@@ -11,10 +11,6 @@ The scripting/ folder and it's contents are unneeded by yourself unless you have
 This is to install the plugin in its entirety, inclusive to all sub-plugins.
 To install, simply extract the sourcemod/ folder to your server's addons/ folder to place everything where it needs to be. However before the Versus Saxton Hale or Prophunt sub-plugin begin to operate, they REQUIRE server changes and additions such as sounds/models/textures/configs in order for them to operate completely.
 
-First of all, each sub-plugin that is a last request has a cvar dictates its index or number id. The last number of last request ids located in the core plugin itself ends at 12. Therefore VSH and PH are 13 and 14, respectively.
-So if you want to use the PH plugin and not VSH sub-plugin LR, you MUST change the _"sm_jbph_ilrtype"_ cvar to 13.
-
-
 Now for plugin-specific installation
 
 

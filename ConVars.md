@@ -355,14 +355,46 @@ Allow Wardens to toggle the medic room?
 
 
 Time in seconds to display the chat advertisement. 0 to disable.
-- Defaul: 540
+- Default: 540
 - Min: 0
 - `sm_tf2jr_advertisement`
 
 
-
-Warn the warden before they turn on Collisions/FF?
-- Default: 1
-- Max: 1
+Display an annotation over the Warden's head on get? If so, how long in seconds?
+- Default: 5
 - Min: 0
-- `sm_tf2jr_warden_cvwarn`
+- `sm_tf2jr_warden_annotation`
+
+
+If `sm_tf2jr_warden_markers` is enabled, what type of markers should there be? 0 = Circles; 1 = Annotations.
+- Default: 1
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_marker_type`
+
+
+Allow Engineers to keep their PDA's?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_engi_pda`
+
+
+When an LR is given, should the round timer be set to a certain time? 0 to disable.
+- Default: 0
+- Min: 0
+- `sm_tf2jr_lr_timer`
+
+
+Allow players vote to fire the current Warden?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_fire`
+
+
+Percentage of players required for fire Wardens.
+- Default: 0.6
+- Min: 0.05
+- Max: 1.0
+- `sm_tf2jr_warden_fire_ratio`

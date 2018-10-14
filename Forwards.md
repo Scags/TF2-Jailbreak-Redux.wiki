@@ -5,7 +5,6 @@ typeset JBHookCB
 {
 	/*
 		OnRoundStartPlayer
-		OnWardenGet
 		OnRedThink
 		OnBlueThink
 		OnWardenThink
@@ -14,6 +13,7 @@ typeset JBHookCB
 		OnVariableReset
 		OnFreedayGiven
 		OnFreedayRemoved
+		OnLRGiven
 	*/
 	function void (const JBPlayer Player);
 	
@@ -41,7 +41,6 @@ typeset JBHookCB
 
 	/*
 		OnDownloads
-		OnRoundStart
 		OnCheckLivingPlayers
 	*/
 	function void ();
@@ -52,7 +51,10 @@ typeset JBHookCB
 	//	OnPanelAdd
 	function void (const int index, char name[64]);
 
-	//	OnRoundEnd
+	/*	
+		OnRoundEnd
+		OnRoundStart
+	*/
 	function void (Event event);
 
 	//	OnWMenuAdd
@@ -71,7 +73,7 @@ typeset JBHookCB
 	function Action (const JBPlayer Victim, int &attacker, int &inflictor, float &damage, int &damagetype, int &weapon, float damageForce[3], float damagePosition[3], int damagecustom);
 
 	//	OnWMenuSelect
-	function void (const JBPlayer Player, const char[] index);
+	function Action (const JBPlayer Player, const char[] index);
 
 	//	OnPlayMusic
 	function Action (char song[PLATFORM_MAX_PATH], float &time);
@@ -93,10 +95,16 @@ typeset JBHookCB
 	//	OnPreThink
 	function void (const JBPlayer Player, int buttons);
 
-	//	OneFFTimer
+	//	OnFFTimer
 	function void (float &time);
 
 	//	OnTimeLeft
 	function void (int &time);
+
+	/*
+		OnWardenGet
+		OnPlayerPreppedPre
+	*/
+	function Action (const JBPlayer Player);
 };
 ```

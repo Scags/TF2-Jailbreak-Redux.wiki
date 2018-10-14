@@ -435,3 +435,47 @@ native JBPlayer JBGameMode_Warden();
 */
 native void JBGameMode_FireWarden(bool prevent = true, bool announce = true);
 ```
+
+```c#
+/**
+ *	Open all of the doors on a map
+ *	@note 					This ignores all name checks and opens every door possible.
+ *
+ *	@noreturn
+*/
+native void JBGameMode_OpenAllDoors();
+```
+
+```c#
+/**
+ *	Enable/Disable the medic room in a map
+ *
+ *	@param status 			True to enable it, False otherwise
+ *
+ *	@noreturn
+*/
+native void JBGameMode_ToggleMedic(const bool status);
+```
+
+```c#
+/**
+ *	Trigger muting on clients.
+ *
+ *	@param player 			JBPlayer instance of player to toggle muting for.
+ *	@param forcedead 		Force the client to be treated as dead, even if they aren't.
+ *	@param teamchange 		Force team-based muting onto the client, even if they aren't
+ *							on that team.
+ *
+ *	@noreturn
+*/
+native void JBGameMode_ToggleMuting(const JBPlayer player, bool forcedead = false, int teamchange = 0);
+```
+
+```c#
+/**
+ *	Reset the Warden-firing votes.
+ *
+ *	@noreturn
+*/
+native void JBGameMode_ResetVotes();
+```

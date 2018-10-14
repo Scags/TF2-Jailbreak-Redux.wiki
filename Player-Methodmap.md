@@ -96,6 +96,11 @@ bool bLasering
 bool bNoMusic
 ```
 
+If the player has voted to fire the current Warden
+```c
+bool bVoted
+```
+
 Player's speed (not used in core)
 ```c
 float flSpeed
@@ -103,7 +108,7 @@ float flSpeed
 
 Player Killing spree timer
 ```c
-float flKillSpree
+float flKillingSpree
 ```
 
 ### Function ###
@@ -236,4 +241,9 @@ void WardenMenu()
 Do a wall climb
 ```c
 void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
+```
+
+Vote to fire the Warden
+```c
+void AttemptFireWarden()
 ```

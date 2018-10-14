@@ -97,6 +97,12 @@ Allows the Warden to toggle the medic room.
 `sm_wtmedic`,
 `sm_wtogglemedic`
 
+Vote for Warden to be fired.
+
+`sm_fire`,
+`sm_firewarden`
+
+
 ## Admin Commands ##
 
 All admin commands require the Generic Admin Flag except for the noted, debugging commands, which are root.

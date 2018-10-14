@@ -44,9 +44,34 @@ Last request type currently active
 int iLRType
 ```
 
-Freeday limit while being given during the *Freeday for Others* Last Request
+Mute type for dead players
 ```c
-int iFreedayLimit
+int iMuteType
+```
+
+Mute type for living players
+```c
+int iLivingMuteType
+```
+
+Eligible, in-game voters
+```c
+int iVoters
+```
+
+Total votes
+```c
+int iVotes
+```
+
+Votes needed to fire Warden
+```c
+int iVotesNeeded
+```
+
+Total last requests from registered plugins
+```c
+int iLRs
 ```
 
 If SteamTools is being used
@@ -131,7 +156,7 @@ bool bAdminLockedLR
 
 If criticals are disabled
 ```c
-bool bDisabledCriticals
+bool bDisableCriticals
 ```
 
 If the round is a freeday round
@@ -171,12 +196,17 @@ bool bSilentWardenKills
 
 If plugin muting is disabled
 ```c
-bDisableMuting
+bool bDisableMuting
 ```
 
 If killspree/freekiller notifications are one
 ```c
 bool bDisableKillSpree
+```
+
+If a Warden marker exists.
+```c
+bool bMarkerExists
 ```
 
 Float in time for how long the current background song is + game time
@@ -187,6 +217,21 @@ float flMusicTime
 The current warden
 ```c
 JailFighter iWarden
+```
+
+Registered sub-plugin handles
+```c
+ArrayList hPlugins
+```
+
+Registered sub-plugin LR pack handles
+```c
+ArrayList hPacks
+```
+
+The Warden menu
+```c
+Menu hWardenMenu
 ```
 
 ### Function ###
@@ -233,4 +278,14 @@ void OpenAllDoors()
 Enable/Disable the medic room in a map
 ```c
 void ToggleMedic(const bool status)
+```
+
+Reset the Warden-firing votes
+```c
+void ResetVotes()
+```
+
+Toggle muting for a certain client
+```c
+void ToggleMuting(const JailFighter player, bool forcedead = false, int teamchange = 0)
 ```

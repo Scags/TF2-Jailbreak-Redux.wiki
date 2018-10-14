@@ -54,12 +54,12 @@ Now we can use our last request integer to be used in all kinds of functions suc
 
 Right below the enum we see another define. This is the maximum integer that the last request number can go to. We have it set to TinyRound which is also 7, so in turn we have 7 maximum last requests. The define's main purpose is the "Random Last Request" being able to grab a random integer between "FreedaySelf" and your new LR.
 ```cpp
-#define LRMAX		TinyRound + (gamemode.hPlugins.Length) // Ignore the latter. It has to do with sub-plugins
+#define LRMAX		TinyRound + (gamemode.iLRs) // Ignore the latter. It has to do with sub-plugins
 ```
 
 If you need to test your last request without allowing it to be selected by regular players, don't increase the maximum and don't add it to the menu or strLRNames[](which we'll get to later).
 
-The arrLRs ArrayList manages the count and pick each time the last request is selected. Ignore it.
+The 'arrLRs' ArrayList manages the count and pick each time the last request is selected. Ignore it.
 
 Move straight to the next array, `strLRNames[]` then name your lr whatever you want it to be (within 128 characters).
 ```c#
@@ -154,7 +154,7 @@ Now we get to handle what happens when someone selects TinyRound for a last requ
 ```
 
 That's it, our completed last request. 
-There are several other functions included in jailhandler, all of which have a good grasp of gamemode, warden, and backend functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. 
+There are several other functions included in jailhandler, all of which have a good grasp of gamemode, warden, and backend functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. And that's just building from within the plugin itself.
 
 # Sub Plugin Introduction #
 So you've decided to create a last request, but you don't want to clunk up jailhandler.sp with all of the code that's involved with it. Introducing TF2Jail Redux's sub-plugin LR modules!
@@ -219,9 +219,10 @@ methodmap MyGameMode < JBGameMode
 Next, register your sub-plugin via native, and hook into the forwards that you need. This happens `OnAllPluginsLoaded()` because it only needs to happen once per plugin lifetime, but after TF2Jail_Redux loads. Remember that if TF2Jail_Redux is reloaded, then you must reload all sub-plugins that come with it for those sub-plugins to work! But there is a way to detect this, check the bottom of this page to see.
 
 ```c#
+JBGameMode gamemode;
 public void OnAllPluginsLoaded()
 {
-	TF2JailRedux_RegisterPlugin("LRModule_VSH");
+	TF2JailRedux_RegisterPlugin();
 	gamemode = new JBGameMode();
 	CheckJBHooks();
 }
@@ -236,12 +237,12 @@ public void CheckJBHooks()
 	if (!JB_HookEx(OnRoundStart, fwdOnRoundStart))
 		LogError("Failed to load OnRoundStart forwards for JB VSH Sub-Plugin!");
 	// And of course do this for all of the forwards you need
+	// Simply using 'JB_Hook' would look nicer
 ...
 ```
 
-Most importantly, you need to pick a last request index to operate under, making a cvar would be ideal. And you should ALWAYS check to make sure that the forward isn't calling for another last request index.
-```c#
-int JBVSHIndex;
+Most importantly, you are assigned a last request index when you register. THIS IS NOT STATIC, and can change if/when another register plugin unloads (and unregisters). And you should ALWAYS check to make sure that the forward isn't calling for another last request index.
+```c
 #define NOTVSH 				( gamemode.iLRType != TF2JailRedux_LRIndex() )
 // Macros make life easier, so hush it macro-haters
 ```
@@ -249,7 +250,7 @@ int JBVSHIndex;
 ```c#
 public void fwdOnRoundStartPlayer(const JBPlayer Player)
 {
-	if (!JBVSH[Enabled].BoolValue || NOTVSH) // If not our index, return
+	if (NOTVSH) // If not our index, return
 		return;
 	// Code away!
 ...
@@ -257,27 +258,27 @@ public void fwdOnRoundStartPlayer(const JBPlayer Player)
 
 Now you can do anything you want, but you're hooked onto to the forwards! Thus you already have an instance of JBPlayer passed as a parameter in most forwards, and we detect when certain events happen during gameplay.
 
-There is also the "necessity" forward. Not using `OnMenuAdd` wouldn't even let the lr occur.
+There is also the "necessity" forward. Not using `OnMenuAdd` wouldn't even let the lr occur (naturally).
 
-The global ArrayList `arrLRS` handles the count of each last request in the core plugin. So we don't have to do anything fancy. However if you DO want to do something fancy, it's passed as a parameter during lr menu selection.
+The global ArrayList `arrLRS` handles the count of each last request in the core plugin. So we don't have to do anything fancy. However if you DO want to do something fancy, it's passed as a parameter during LR menu selection.
 ```c#
 public Action fwdOnLRPicked(const JBPlayer Player, const int selection, ArrayList arrLRS)
 {
-	if (JBVSH[Enabled].BoolValue && selection == TF2JailRedux_LRIndex())
+	if (selection == TF2JailRedux_LRIndex())
 		CPrintToChatAll("{crimson}[TF2Jail]{burlywood} %N has decided to play a round of {default}Versus Saxton Hale{burlywood}.", Player.index);
 
 	return Plugin_Continue; // Returning anything but Plugin_Continue will reject the LR selection
 }
 ```
-Sub-plugins are just about solo-ifiable as their own plugin without having to touch the core plugin unless you want hyper specific exceptions and whatnot.
+Sub-plugins are completely solo-ifiable as their own plugin without having to touch the core plugin unless you want hyper specific exceptions and whatnot.
 
 #### The Technical Stuff ####
 
-Late loading is hell for both core and sub-plugins, but there is a way to detect and circumvent errors. The below code is used in both PH and VSH. It is useful for developers, but not required. **Note that late loading TF2Jail_Redux over a mapchange does all of this automatically.**
+Late loading is hell for both core and sub-plugins, but there is a way to detect and circumvent errors and wacky bugs. The below code is used in both PH and VSH. It is useful for developers, but not required. **Note that late loading TF2Jail_Redux over a mapchange does all of this automatically.**
 
 `TF2JailRedux_RegisterPlugin()` pushes the plugin handle to an ArrayList in the core plugin. That ArrayList is also stored in the JBGameMode/JailGameMode StringMap. So if you *really* wanna get fancy, go for it.
 
-`TF2JailRedux_LRIndex()` returns the LR index attached to the plugin. This is safest to use because indices can change if another registered plugin un-registers.
+`TF2JailRedux_LRIndex()` returns the LR index attached to the plugin. This is safest to use because indices can change if another registered plugin successfully un-registers.
 
 ```c#
 public void OnAllPluginsLoaded()
@@ -295,16 +296,15 @@ public void OnPluginEnd()
 
 public void OnLibraryRemoved(const char[] name)
 {
-	if (!strcmp(name, "TF2Jail_Redux", false) && JBVSH[Enabled].BoolValue)
+	if (!strcmp(name, "TF2Jail_Redux", false))
 	{	// If enabled, disable
-		JBVSH[Enabled].SetBool(false);
-		bDisabled = true;
+		bDisabled = true; // The global isn't required
 	}
 }
 
 public void OnLibraryAdded(const char[] name)
 {
-	if (!strcmp(name, "TF2Jail_Redux", false)) // Rinse and repeat
+	if (!strcmp(name, "TF2Jail_Redux", false) && bDisabled) // Rinse and repeat
 		OnAllPluginsLoaded();
 }
 ```

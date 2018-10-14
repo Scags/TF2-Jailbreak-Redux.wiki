@@ -258,10 +258,10 @@ What teams can disguise, if any? (Your Eternal Reward only) 0 = no disguising; 1
 
 
 
-Delay in seconds after round start until players can toggle becoming the warden. 0 to disable delay.
+Delay in seconds after round start until players can toggle becoming the warden. 0 to disable delay. -1 to automatically pick a warden on round start.
 
 - Default: 0
-- Min: 0
+- Min: -1
 - `sm_tf2jr_warden_delay`
 
 

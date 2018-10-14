@@ -398,3 +398,10 @@ Percentage of players required for fire Wardens.
 - Min: 0.05
 - Max: 1.0
 - `sm_tf2jr_warden_fire_ratio`
+
+
+When Warden locks, should guards lose their crits?
+- Default: 0
+- Min: 0
+- Max: 1.0
+- `sm_tf2jr_crit_on_lock`

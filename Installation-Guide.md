@@ -13,7 +13,7 @@ To install, simply extract the sourcemod/ folder to your server's addons/ folder
 
 
 # VSH Sub-Plugin Installation #
-The VSH sub-plugin obviously has custom sounds and models, they can be acquired [here](http://www.mediafire.com/file/i6e6breb0fuk9gb/vsh_resources.zip).
+The VSH sub-plugin obviously has custom sounds and models, they can be acquired [here](http://www.mediafire.com/file/i6e6breb0fuk9gb/vsh_resources.zip) and [here](https://forums.alliedmods.net/attachment.php?attachmentid=148202&stc=1&d=1442371915).
 
 But the plugin ALSO supports the new Jungle Inferno model! If you don't have it, it can be found [here](https://www.dropbox.com/sh/cjek0r1axp18mo6/AABG9r9AFjWywd6plkxi9onra?dl=0).
 

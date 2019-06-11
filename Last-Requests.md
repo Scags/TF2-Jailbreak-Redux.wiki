@@ -13,7 +13,7 @@ TF2Jail Redux already has some last requests built into them. They can be used a
 - **Tiny Round**: Mini-fy everybody.
 - **Hot Prisoner**: Ignite all the prisoners.
 - **Low Gravity**: Go to the Moon.
-- **Sniper!**: Get a hired gun. (My favorite)
+- **Stealy Wheely Automobiley**: Kartify everyone.
 - **Warday**: Team deathmatch.
 - **Class Wars**: Class restricted deathmatch.
 - **Versus Saxton Hale**: If it's enabled, play a nice round of Saxton Hale.

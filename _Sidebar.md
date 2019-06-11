@@ -5,6 +5,7 @@
 ### [PH Plugin Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#ph-sub-plugin-installation) ###
 ### [Teambans Installation](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Installation-Guide#teambans-installation) ###
 # [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) #
+### [Custom Target Filters](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Custom-Target-Filters) ###
 # [ConVars](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/ConVars) #
 # [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands) #
 ### [Regular Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands#regular-commands) ###

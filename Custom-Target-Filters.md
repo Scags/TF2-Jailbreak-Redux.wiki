@@ -2,7 +2,7 @@
 
 # Custom Target Filters #
 
-With update 1.4, map config has been extended to support custom target filters. You know these: '@aim', '@me', '@all', etc. Let's go through quick rundown of what they are and what you can do. Otherwise, if you know exactly what these are and are wetting yourself with excitement, grab a bottle and scroll down to [Setup](hue).
+With update 1.4, map config has been extended to support custom target filters. You know these: '@aim', '@me', '@all', etc. Let's go through quick rundown of what they are and what you can do. Otherwise, if you know exactly what these are and are wetting yourself with excitement, grab a bottle and scroll down to [Setup](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Custom-Target-Filters#setup).
 
 # Rundown #
 Target filters or command filters, are strings/words that you can use with generic commands to target a certain set of players. A couple of examples are '@red', '@blue', AND even the [extra ones](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/General-Overview#cool-stuff) included in TF2JR. Now, this ability is expanded to practically whatever you please.

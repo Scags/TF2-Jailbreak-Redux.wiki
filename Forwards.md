@@ -112,7 +112,7 @@ typeset JBHookCB
 	function Action (const JBPlayer Player);
 };
 ```
-
+```c++
 # Legacy Forwards #
 #pragma deprecated JB_Hook Action OnWardenGet(JBPlayer) instead
 forward void TF2Jail_OnWardenCreated(int client);
@@ -128,3 +128,4 @@ forward void TF2Jail_OnFreedayRemoved(int client);
 
 #pragma deprecated JB_Hook void OnRebelGiven(JBPlayer) instead
 forward void TF2Jail_OnRebelGiven(int client);
+```

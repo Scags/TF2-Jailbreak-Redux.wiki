@@ -1,5 +1,9 @@
 All of TF2Jail Redux's forwards are organized within a typeset. These function callbacks are what you use to hook local function calls into the callbacks from the core plugin (a lot like SDKHooks).
 
+TF2JR also supports most TF2Jail's forwards. They are deprecated however and it's recommended that you JB_Hook into the forwards instead.
+
+# Modern Forwards #
+
 ```c#
 typeset JBHookCB
 {
@@ -108,3 +112,19 @@ typeset JBHookCB
 	function Action (const JBPlayer Player);
 };
 ```
+
+# Legacy Forwards #
+#pragma deprecated JB_Hook Action OnWardenGet(JBPlayer) instead
+forward void TF2Jail_OnWardenCreated(int client);
+
+#pragma deprecated JB_Hook void OnWardenRemoved(JBPlayer) instead
+forward void TF2Jail_OnWardenRemoved(int client);
+
+#pragma deprecated JB_Hook void OnFreedayGiven(JBPlayer) instead
+forward void TF2Jail_OnFreedayGiven(int client);
+
+#pragma deprecated JB_Hook void OnFreedayRemoved(JBPlayer) instead
+forward void TF2Jail_OnFreedayRemoved(int client);
+
+#pragma deprecated JB_Hook void OnRebelGiven(JBPlayer) instead
+forward void TF2Jail_OnRebelGiven(int client);

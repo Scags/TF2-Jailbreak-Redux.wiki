@@ -102,6 +102,16 @@ Vote for Warden to be fired.
 `sm_fire`,
 `sm_firewarden`
 
+Allows the Warden to invite players to the Guards team.
+
+`sm_winv`
+`sm_wardeninv`
+
+Allows the Warden to toggle plugin muting.
+
+`sm_wmute`
+`sm_wardenmute`
+
 
 ## Admin Commands ##
 

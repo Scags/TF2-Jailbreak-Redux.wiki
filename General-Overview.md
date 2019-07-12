@@ -70,7 +70,7 @@ Page Setup:
 
 ### [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design)
 - Hello to 5 config files to *enhance* the game.
-- If upgrading from TF2Jail, be sure to note differences other cfg such as map config and eventually, role renderer config
+- If upgrading from TF2Jail, be sure to note differences other cfg such as map config and role renderer config
 
 ### [Commands](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Commands)
 - In case you didn't catch it, these are commands. Every command that you could use in TF2Jail works in TF2JR, and there are more aliases to a few to shorten them, along with a few extras that you'll notice.

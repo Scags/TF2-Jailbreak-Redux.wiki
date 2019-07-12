@@ -79,7 +79,7 @@ Page Setup:
 - Control the game without mucking around in the code. Although you are limited to what can be done, especially with last requests.
 
 ### [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests)
-- If you don't know SourcePawn, just read the first section to get a grasp of the last requests before your server players start complaining about sniper.
+- If you don't know SourcePawn, just read the first section to get a grasp of the last requests before your server players start complaining about ~~Sniper~~ Stealy Wheely Automobiley.
 - Otherwise, go fucking wild.
 
 If you aren't a developer, you don't need to read the remaining pages. But you can. I'm not going to stop you.

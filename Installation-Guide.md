@@ -9,7 +9,7 @@ The scripting/ folder and it's contents are unneeded by yourself unless you have
 
 # Inclusive Installation #
 This is to install the plugin in its entirety, inclusive to all sub-plugins.
-To install, simply extract the sourcemod/ folder to your server's addons/ folder to place everything where it needs to be. However before the Versus Saxton Hale or Prophunt sub-plugin begin to operate, they REQUIRE server changes and additions such as sounds/models/textures in order for them to operate completely.
+To install, simply extract the sourcemod/ folder to your server's addons/ folder to place everything where it needs to be. However, Teambans requires a database entry in databases.cfg plus Saxton Hale and Prophunt REQUIRE server changes and additions such as sounds/models/textures in order for them to operate completely.
 
 
 # VSH Sub-Plugin Installation #

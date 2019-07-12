@@ -104,12 +104,12 @@ Vote for Warden to be fired.
 
 Allows the Warden to invite players to the Guards team.
 
-`sm_winv`
+`sm_winv`,
 `sm_wardeninv`
 
 Allows the Warden to toggle plugin muting.
 
-`sm_wmute`
+`sm_wmute`,
 `sm_wardenmute`
 
 

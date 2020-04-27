@@ -200,6 +200,10 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 			// DEF 0
 			"IgnoreRebels" 		"0"
 
+			// Hud name for the LR
+			// DEF "" (uses "Name" entry
+			"HudName" 		"Epic LR"
+
 			// Developers can also create custom keys in config!
 			// This is similar to how ConVars are created, since they can be exported back into lastrequests.cfg
 			"MyCustomKey"		"100"

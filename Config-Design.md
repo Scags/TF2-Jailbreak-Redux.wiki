@@ -22,7 +22,7 @@ In order to get coordinates for a certain map, consult [this](https://forums.all
 # Last Requests #
 This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
 
-```
+```cs
 	// This is the name that the plugin will use to sign this LR into memory
 	// DO NOT CHANGE THE PROVIDED NAMES. If you wish to change an LR's name (for translations)
 	// Just change the "Name" entry

@@ -284,3 +284,53 @@ I'll explain the prophunt config first:
 		}
 	}
 ```
+
+Next is VSH
+
+```cs
+	"Versus Saxton Hale"
+	{
+		"name"		"Versus Saxton Hale"
+		"description"		"Play a nice round of VSH"
+		"Queue_Announce"		"{default}{NAME}{burlywood} has selected {default}Versus Saxton Hale{burlywood} as their last request."
+		"Parameters"
+		{
+			"disabled"		"0"
+			"OpenCells"		"1"
+			"TimerStatus"		"1"
+			"TimerTime"		"600"
+			"LockWarden"		"1"
+			"UsesPerMap"		"3"
+			"IsWarday"		"1"
+			"NoMuting"		"1"
+			"DisableMedic"		"1"
+			"AllowBuilding"		"1"
+			"RegenerateReds"		"0"
+			"EnableCriticals"		"0"
+			"IgnoreRebels"		"1"
+			"VoidFreekills"		"1"
+			"AllowWeapons"		"1"
+			// You should know these by now :)
+
+
+			"DamagePoints"		"600"			// Damage for points on the scoreboard
+			"MedigunReset"		"0.310000"		// Medigun reset % (scalar of 1)
+			"StopTickleTime"		"3.000000"		// Time after landing a mitten smack to reset laugh taunt
+			"AirStrikeDamage"		"200"		// Airstrike damage per kill gained
+			"AirblastRage"		"8.000000"		// Rage given when Hale is airblasted
+			"JarateRage"		"8.000000"		// Rage removed when Hale is jarated
+			"FanoWarRage"		"5.000000"		// Rage removed when Hale is FanoWar'd
+			"EngieBuildings"		"1"		// Engie building behavior on death, 0 = nothing; 1 = sentry dies; 2 = all buildings die
+			"PermOverheal"		"0"		// Allow permanent overheal
+			"DemoShieldCrits"		"1"		// Demo shield crit behavior, 0 = no crits; 1 = minicrits; 2 = full crits; 3 = scales with charge
+			"Anchoring"		"1"			// Allow Hale anchoring
+			"AmmoSpawn"		"4"			// Number of ammopacks to spawn on round start
+			"HealthSpawn"		"4"			// Number of healthpacks to spawn on round start
+			"HealthBar"		"1"			// Enable the boss health bar (Doesn't work atm)
+		}
+		"Properties"
+		{
+			"bOneGuardLeft"		"1"
+		}
+	}
+```

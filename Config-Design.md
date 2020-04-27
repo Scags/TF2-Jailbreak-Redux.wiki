@@ -199,6 +199,10 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 			// If 1, Rebels are ignored and will not be flagged as rebels
 			// DEF 0
 			"IgnoreRebels" 		"0"
+
+			// Developers can also create custom keys in config!
+			// This is similar to how ConVars are created, since they can be exported back into lastrequests.cfg
+			"MyCustomKey"		"100"
 		}
 
 		// Gamemode properties!
@@ -226,3 +230,5 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 		}
 	}
 ```
+
+# VSH and PropHunt #

@@ -19,6 +19,170 @@ Target filters are those things you use every day but never pay attention to (@m
 
 In order to get coordinates for a certain map, consult [this](https://forums.alliedmods.net/showthread.php?t=249606) plugin. And when you do get your coordinates, and you round your numbers, **round up** on your Z axis else you run the chance that your server gets teleported into the floor which would be catastrophic :^).
 
+# Last Requests #
+This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
+
+```
+	// This is the name that the plugin will use to sign this LR into memory
+	// DO NOT CHANGE THE PROVIDED NAMES. If you wish to change an LR's name (for translations)
+	// Just change the "Name" entry
+	"My Last Request"
+	{
+		// Most of these entries are optional
+		// You can look at the other LR config entries to see how they work
+		// with the optional entries
+
+		// Name that will show up on the menu, translations are supported!
+		"name"		"My Custom LR"
+
+		// Description seen in the !listlrs command
+		"description"		"I made this!"
+
+		// No longer used, unfortunately (There is no need to have this entry anymore)
+		"Handler"		":("
+
+		// The message printed when this LR is selected. {colors} are supported
+		// {NAME} is replaced with the name of the player who selected this LR
+		"Queue_Announce"		"{default}{NAME}{burlywood} has picked this awesome LR"
+
+		// When this LR activated (when the round starts), this message is printed
+		// Also supports {colors}
+		"Activated"		"This custom last request has been activated!"
+
+		// No longer used, unfortunately
+		"WeaponsConfig"		":("
+
+
+		// ALL parameter entries are optional
+		// You can create an LR without even having this key
+		// DEF -> default value
+		"Parameters"
+		{
+			// Are we disabled? If so, we won't even show up in memory
+			// DEF 0
+			"disabled"		"1"
+
+			// Freeday round type
+			// 0; Regular round
+			// 1; LR selector receives a freeday next round
+			// 2; LR selector receives a menu to select players for freeday
+			// 3; Next round is freeday for all round
+			// DEF 0
+			"IsFreedayType"		"3"
+
+			// If 1, LR activates when it is selected, rather than when the next round starts
+			// DEF 0
+			"ActiveRound"		"0"
+
+			// If 1, Cell doors open on activate
+			// DEF 0
+			"OpenCells"		"0"
+
+			// If 1, Freekillers are ignored
+			// DEF 0
+			"VoidFreekills"		"0"
+
+			// If 1, Only VIPs can select this LR
+			// DEF 0
+			"IsVIPOnly"		"0"
+
+			// If 0, Round timer is disabled
+			// DEF 1
+			"TimerStatus"		"1"
+
+			// If 1, warden is locked
+			// DEF 0
+			"LockWarden"		"0"
+
+			// If 0, Criticals are disabled
+			// DEF 1
+			"EnableCriticals"		"1"
+
+
+			// If 1, weapons are killed for the role
+			// ALL DEF 0
+			"KillWeapons"
+			{
+				"Red"		"0"
+				"Blue"		"0"
+				"Warden"		"0"
+				"Melee"		"0"
+			}
+			"FriendlyFire"
+			{
+				// If 1, Friendly fire will enable after "timer" seconds
+				// DEF 0
+				"Status"		"0"
+				"timer"		"10.000000"
+			}
+
+			// Uses this LR has each map
+			// DEF 3
+			"UsesPerMap"		"3"
+
+			// If TimerStatus is 1, how long should the round time be, in seconds
+			// DEF 0
+			"TimerTime"		"0"
+
+			// If 1, teams will be balanced as evenly as possible
+			// DEF 0
+			"BalanceTeams"		"0"
+
+			// If 1, the round is a warday round, and players are teleported to their warday positions
+			// DEF 0
+			"IsWarday"		"0"
+
+			// If 1, players are not muted during this LR
+			// DEF 0
+			"NoMuting"		"0"
+
+			// If 1, the Medic room is disabled
+			// DEF 0
+			"DisableMedic"		"0"
+
+			// If 1, players are allowed to build
+			// DEF 0
+			"AllowBuilding"		"0"
+
+			// If 1, red players are regenerated and receive their weapons
+			// DEF 0
+			"RegenerateReds"		"0"
+
+			// If 1, reds are allowed to receive weapons through plugin means
+			// DEF 0
+			"AllowWeapons"		"0"
+
+			// If 1, Rebels are ignored and will not be flagged as rebels
+			// DEF 0
+			"IgnoreRebels" 		"0"
+		}
+
+		// Gamemode properties!
+		// Alternatively, LRs can set internal gamemode properties through this manner
+		// This is mainly geared towards developers who need to change something special
+		// Most properties are binded to a previous command above, so you shouldn't need to worry about this in most cases
+		"Properties"
+		{
+			"bIgnoreRebels"		"0"
+		}
+
+		// Music!
+		// All LRs have music support
+		// Only 1 song is supported for now...
+		"Music"
+		{
+			// 1 to enable
+			"Status"		"0"
+
+			// File path to the sound file
+			"file"		"sound/my_custom_music.mp3"
+
+			// Time length, in seconds, of the song
+			"time"		"120"
+		}
+	}
+```
+
 # Warden Menu #
 The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
 

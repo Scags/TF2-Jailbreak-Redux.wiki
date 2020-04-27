@@ -25,7 +25,7 @@ The warden menu is set up the same way as the original TF2Jail, but it does cont
 # Role Renderers (rolerenderers.cfg) #
 Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
 
-# Weapon Blocker weaponblocker.cfg) #
+# Weapon Blocker (weaponblocker.cfg) #
 If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
 ```
 "TF2JailRedux_WeaponBlocker"

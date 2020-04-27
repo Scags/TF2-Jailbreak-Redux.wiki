@@ -232,3 +232,55 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 ```
 
 # VSH and PropHunt #
+
+These 2 aren't included in your lastrequests.cfg until you load them into your server. Mentioned above, last request sub-plugins can created and export custom config entries into the config (Note that this will remove any comments in the config!). This behavior is similar to how ConVars are created.
+
+There are 2 reason why VSH and PH do this: 1 is to showcase how it works for developers, the other is because there are a lot of custom config entries. These entries replaced the ConVars from before, so if you still have those files you can delete them as they aren't used anymore.
+
+I'll explain the prophunt config first:
+```cs
+	"PropHunt"
+	{
+		"name"		"PropHunt"
+		"description"		"Play a nice round of PropHunt"
+		"Queue_Announce"		"{NAME} has selected {default}PropHunt{burlywood} as their last request."
+		"Parameters"
+		{
+			"disabled"		"0"
+			"OpenCells"		"1"
+			"TimerStatus"		"1"
+			"TimerTime"		"330"
+			"LockWarden"		"1"
+			"UsesPerMap"		"3"
+			"NoMuting"		"1"
+			"DisableMedic"		"1"
+			"AllowBuilding"		"1"
+			"EnableCriticals"		"0"
+			"VoidFreekills"		"1"
+			"IgnoreRebels"		"1"
+			// You should know these by now :)
+
+
+
+			// Like all parameters, these are optional
+			"PropReroll"		"1"				// Allow players to !propreroll. Number of times allowed
+			"PropRerollTime"		"15.000000"	// Time after round starts to allow prop rerolling
+			"DamageBlocksReroll"		"1"		// Damage and harmful effects prevent !propreroll
+			"StaticPropInfo"		"1"			// If player's have r_staticpropinfo enabled, kick them
+			"PropNameOnGive"		"1"			// Tell players what prop they are on give
+			"ForceBluePyro"		"1"				// Force blue team as pyro
+			"FreezeTime"		"30"			// Freeze time at start, in seconds
+			"TeleportBehavior"		"1"			// 0: Disabed, 1: BLU to Warday, 2: BLU to Freeday, 3: RED to Warday, 4: RED to Freeday, 5: BOTH to Warday
+			"LeechDamage"		"1"				// Damage dealt to props comes back as health
+			"FallDamage"		"1"				// Disable fall damage. (0 = none, 1 = all players, 2 = blue only, 3 = red only)
+
+			// The *actual* activation message. {TIME} is replaced with "FreezeTime"
+			// Supports {colors}
+			"ActivationMessage"		"Hunters will be released in {default}{TIME}{burlywood} seconds."
+
+			// When the hunters are released, this message is printed
+			// Supports {colors}
+			"HuntersReleasedMessage"		"Ready or not, here they come!"
+		}
+	}
+```

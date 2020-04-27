@@ -1,13 +1,11 @@
 Properly preparing your configs for TF2Jail is one of the most important parts of managing your Jailbreak server. 
 
-There are only 4 or 5 files depending on if you are using the Weapon Blocker plugin or not, one of which controls the entire map management of the mod. They are named mapconfig.cfg, textnodes.cfg, wardenmenu.cfg, rolerenderers.cfg.
 
-
-# Text Node #
+# Text Node (texnodes.cfg) #
 The text node from the original TF2Jail is used in the exact same way in this plugin, if you are shifting from the original plugin to this one, you can simply recycle it. 
 
 
-# Map Config #
+# Map Config (mapconfig.cfg) #
 Like the text node, the map config is almost exactly alike the original config, albeit some additions.
 
 ##### Warday ##### 
@@ -21,13 +19,13 @@ In order to get coordinates for a certain map, consult [this](https://forums.all
 
 
 
-# Warden Menu #
+# Warden Menu (wardenmenu.cfg) #
 The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
 
-# Role Renderers #
+# Role Renderers (rolerenderers.cfg) #
 Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
 
-# Weapon Blocker #
+# Weapon Blocker weaponblocker.cfg) #
 If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
 ```
 "TF2JailRedux_WeaponBlocker"
@@ -47,7 +45,7 @@ If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-Weapo
 }
 ```
 
-# Teambans #
+# Teambans (databases.cfg) #
 
 In order to use teambans, you have to set-up/own a database, and then edit databases.cfg:
 ```
@@ -63,8 +61,10 @@ In order to use teambans, you have to set-up/own a database, and then edit datab
 
 Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jbans_sqldriver'.
 
-# Last Requests #
+# Last Requests (lastrequests.cfg) #
 This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
+
+LRs do *not* have to be within a config in order to work. If you wish to go about creating last requests internally, head to [this section](https://github.com/Scags/TF2-Jailbreak-Redux/wiki)
 
 ```cs
 	// This is the name that the plugin will use to sign this LR into memory

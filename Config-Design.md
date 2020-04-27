@@ -19,6 +19,50 @@ Target filters are those things you use every day but never pay attention to (@m
 
 In order to get coordinates for a certain map, consult [this](https://forums.alliedmods.net/showthread.php?t=249606) plugin. And when you do get your coordinates, and you round your numbers, **round up** on your Z axis else you run the chance that your server gets teleported into the floor which would be catastrophic :^).
 
+
+
+# Warden Menu #
+The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
+
+# Role Renderers #
+Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
+
+# Weapon Blocker #
+If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
+```
+"TF2JailRedux_WeaponBlocker"
+{
+	// These REQUIRE indexes found in https://wiki.alliedmods.net/Team_Fortress_2_Item_Definition_Indexes
+	"Red Team"
+	{
+		"0"	"44"	// Sandman
+		"1"	"1101"	// BASE Jumper
+	}
+	// Unfortunately, if you need to block weapons for both teams, you have to place it under both. Them's the rules
+	"Blue Team"
+	{
+		"0"	"44"
+		"1"	"1101"
+	}
+}
+```
+
+# Teambans #
+
+In order to use teambans, you have to set-up/own a database, and then edit databases.cfg:
+```
+	"teambans" // Or whatever you want to call it
+	{
+		"driver"			"default"
+		"host"				"123.45.678"
+		"database"			"my_db"
+		"user"				"yourusername"
+		"pass"				"yourpassword"
+	}
+```
+
+Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jbans_sqldriver'.
+
 # Last Requests #
 This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
 
@@ -182,45 +226,3 @@ This is the big ticket, and things are slightly different than the original TF2J
 		}
 	}
 ```
-
-# Warden Menu #
-The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
-
-# Role Renderers #
-Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
-
-# Weapon Blocker #
-If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
-```
-"TF2JailRedux_WeaponBlocker"
-{
-	// These REQUIRE indexes found in https://wiki.alliedmods.net/Team_Fortress_2_Item_Definition_Indexes
-	"Red Team"
-	{
-		"0"	"44"	// Sandman
-		"1"	"1101"	// BASE Jumper
-	}
-	// Unfortunately, if you need to block weapons for both teams, you have to place it under both. Them's the rules
-	"Blue Team"
-	{
-		"0"	"44"
-		"1"	"1101"
-	}
-}
-```
-
-# Teambans #
-
-In order to use teambans, you have to set-up/own a database, and then edit databases.cfg:
-```
-	"teambans" // Or whatever you want to call it
-	{
-		"driver"			"default"
-		"host"				"123.45.678"
-		"database"			"my_db"
-		"user"				"yourusername"
-		"pass"				"yourpassword"
-	}
-```
-
-Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jbans_sqldriver'.

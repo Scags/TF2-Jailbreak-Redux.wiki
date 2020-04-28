@@ -255,14 +255,14 @@ ArrayList hLRCount
  *
  *	@noreturn
 */
-public void FireWarden( bool prevent = true, bool announce = true )
+public void FireWarden( bool prevent = true, bool announce = true );
 
 /**
  *	Open all doors in a map.
  *
  *	@noreturn
 */
-public void OpenAllDoors()
+public void OpenAllDoors();
 
 /**
  *	Enable/Disable the medic room in a map
@@ -271,7 +271,7 @@ public void OpenAllDoors()
  *
  *	@noreturn
 */
-public void ToggleMedic( const bool status )
+public void ToggleMedic( const bool status );
 
 /**
  *	Trigger muting on clients.
@@ -283,14 +283,14 @@ public void ToggleMedic( const bool status )
  *
  *	@noreturn
 */
-public void ToggleMuting(const JBPlayer player, bool forcedead = false, int teamchange = 0)
+public void ToggleMuting(const JBPlayer player, bool forcedead = false, int teamchange = 0);
 
 /**
  *	Reset the Warden-firing votes.
  *
  *	@noreturn
 */
-public void ResetVotes()
+public void ResetVotes();
 
 /**
  *	Get the position of a certain teleportation location.
@@ -300,7 +300,7 @@ public void ResetVotes()
  *
  *	@return 			True if the location property is valid.
 */
-public bool GetTelePosition( const int location, float[] array )
+public bool GetTelePosition( const int location, float[] array );
 
 /**
  *	Autobalance the teams in accordance with the cvars.
@@ -309,7 +309,7 @@ public bool GetTelePosition( const int location, float[] array )
  *
  *	@noreturn
 */
-public void AutobalanceTeams(bool announce = true)
+public void AutobalanceTeams(bool announce = true);
 
 /**
  *	Autobalance the teams as evenly as possible.
@@ -320,7 +320,7 @@ public void AutobalanceTeams(bool announce = true)
  *
  *	@noreturn
 */
-public void EvenTeams(bool announce = true, bool followimmun = true)
+public void EvenTeams(bool announce = true, bool followimmun = true);
 
 /**
  *	Retrieve a Handle to the gamemode's current last request
@@ -328,5 +328,5 @@ public void EvenTeams(bool announce = true, bool followimmun = true)
  *
  *	@return 				LastRequest Handle to current LR, or null if iLRType is -1
 */
-public LastRequest GetCurrentLR()
+public LastRequest GetCurrentLR();
 ```

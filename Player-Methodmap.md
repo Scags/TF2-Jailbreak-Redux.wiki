@@ -46,6 +46,31 @@ Player kill count
 int iKillCount
 ```
 
+Entity reference to the rebel particle
+```c
+int iRebelParticle
+```
+
+Entity reference to the warden particle
+```c
+int iWardenParticle
+```
+
+Entity reference to the freeday particle
+```c
+int iFreedayParticle
+```
+
+Adjusteable health (unused)
+```c
+int iHealth
+```
+
+Is the warden
+```c
+bool bIsWarden
+```
+
 If player is muted by plugin
 ```c
 bool bIsMuted
@@ -61,19 +86,14 @@ If a player is a current freeday
 bool bIsFreeday
 ```
 
-If a player is VIP (reserve flag)
+If a player is VIP
 ```c
 bool bIsVIP
 ```
 
-If a player is an admin (generic flag)
+If a player is an admin
 ```c
 bool bIsAdmin
-```
-
-If a player is currently the Horseless Headless Horsemann
-```c
-bool bIsHHH
 ```
 
 If a player is rocket/sticky jumping
@@ -91,7 +111,12 @@ If a player is currently using the warden's laser pointer
 bool bLasering
 ```
 
-*Cookie*; If a player has their background music toggled off (not used in core)
+Locked from becoming warden
+```c
+bool bLockedFromWarden
+```
+
+*Cookie*; If a player has their background music toggled off
 ```c
 bool bNoMusic
 ```
@@ -99,6 +124,16 @@ bool bNoMusic
 If the player has voted to fire the current Warden
 ```c
 bool bVoted
+```
+
+Is a rebel
+```c
+bool bIsRebel
+```
+
+Skip getting ammo removed
+```c
+bool bSkipPrep
 ```
 
 Player's speed (not used in core)
@@ -111,139 +146,194 @@ Player Killing spree timer
 float flKillingSpree
 ```
 
+Amount of time this player, while freeday, has healed another player
+```c
+float flHealTime
+```
+
 ### Function ###
 ###### All functions are natives ######
-Create and spawn a weapon to a player
-```c
-int SpawnWeapon(char[] name, const int index, const int level, const int qual, char[] att)
-```
+```cs
+/**
+ *	Creates and spawns a weapon to a player.
+ *
+ *	@param name 		Entity name of the weapon being spawned (Cannot be a wearable).
+ *	@param index 		Item index of the weapon.
+ *	@param level		Item level of the weapon.
+ *	@param qual			Item quality of the weapon.
+ *	@param att 			Item attributes separated by " ; ".
+ *
+ *	@return				The weapon spawned to the client.
+*/
+public native int SpawnWeapon( char[] name, const int index, const int level, const int qual, char[] att );
 
-Find a weapon's total ammo capacity (not used in core)
-```c
-int getAmmotable(const int wepslot)
-```
+/**
+ *	Retrieve an item definition index of a player's weaponslot.
+ *
+ *	@param slot 		Slot to grab the item index from.
+ *
+ *	@return 			Index of the valid, equipped weapon.
+*/
+public native int GetWeaponSlotIndex( const int slot );
 
-Set a weapon's total ammo capacity (not used in core)
-```c
-void setAmmotable(const int wepslot, const int val)
-```
+/**
+ *	Set the alpha magnitude a player's weapons.
+ *
+ *	@param alpha 		Number from 0 to 255 to set on the weapon.
+ *
+ *	@noreturn
+*/
+public native void SetWepInvis( const int alpha );
 
-Get a weapon's total clip capacity (not used in core)
-```c
-int getCliptable(const int wepslot)
-```
+/**
+ *	Silently switch a player's team.
+ *
+ *	@param team 		Team to switch to.
+ *	@param spawn 		Determine whether or not to respawn the client.
+ *
+ *	@noreturn
+*/
+public native void ForceTeamChange( const int team, bool spawn = true );
 
-Set a weapon's total clip capacity (not used in core)
-```c
-void setCliptable(const int wepslot, const int val)
-```
+/**
+ *	Teleport a player either to a freeday or warday location.
+ *	@note 				If gamemode teleport properties for the location are not true, 
+ * 						teleportation will fail.
+ *
+ *	@param location 	Location to teleport the client.
+ *
+ *	@return 			True on success, false otherwise.
+*/
+public native bool TeleportToPosition( const int location );
 
-Get a player's item index from their weapon slot (**Native**) (not used in core)
-```c
-int GetWeaponSlotIndex(const int slot)
-```
+/**
+ *	List the last request menu to the player.
+ *
+ *	@noreturn
+*/
+public native void ListLRS();
 
-Set a weapon's transparency value (**Native**) (not used in core)
-```c
-void SetWepInvis(const int alpha)
-```
+/**
+ *	Remove all weapons, disguises, and wearables from a client.
+ *
+ *	@noreturn
+*/
+public native void PreEquip( bool weps = true );
 
-Teleport a player to their spawn location (**Native**)
-```c
-void TeleToSpawn(int team = 0)
-```
+/**
+ *	Teleport a player to the appropriate spawn location.
+ *
+ *	@param team 		Team spawn to teleport the client to.
+ *
+ *	@noreturn
+*/
+public native void TeleToSpawn( int team = 0 );
 
-Spawn a small health pack at the player (not used in core)
-```c
-void SpawnSmallHealthPack(int ownerteam = 0)
-```
+/**
+ *	Spawn a small healthpack at the client's origin.
+ *
+ *	@param ownerteam 	Team to give the healthpack.
+ *
+ *	@noreturn
+*/
+public native void SpawnSmallHealthPack( int ownerteam = 0 );
 
-Force a player to another team and respawn them if needed (**Native**)
-```c
-void ForceTeamChange(const int team, bool spawn = true)
-```
+/**
+ *	Mute a client through the plugin.
+ *	@note 				Players that are deemed as admins will never be muted.
+ *
+ *	@noreturn
+*/
+public native void MutePlayer();
 
-Mute a player (excludes admins)
-```c
-void MutePlayer()
-```
+/**
+ *	Initialize a player as a freeday.
+ *	@note 				Does not teleport them to the freeday location.
+ *
+ *	@noreturn
+*/
+public native void GiveFreeday();
 
-Give a player a freeday
-```c
-void GiveFreeday()
-```
+/**
+ *	Terminate a player as a freeday.
+ *
+ *	@noreturn
+*/
+public native void RemoveFreeday();
 
-Remove a player's freeday
-```c
-void RemoveFreeday()
-```
+/**
+ *	Remove all player weapons that are not their melee.
+ *
+ *	@noreturn
+*/
+public native void StripToMelee();
 
-Strip a player to melee only
-```c
-void StripToMelee()
-```
+/**
+ *	Strip a player of all of their ammo.
+ *
+ *	@noreturn
+*/
+public native void EmptyWeaponSlots();
 
-Empty a players weapon slots
-```c
-void EmptyWeaponSlots()
-```
+/**
+ *	Unmute a player through the plugin.
+ *
+ *	@noreturn
+*/
+public native void UnmutePlayer();
 
-Unmute a player
-```c
-void UnmutePlayer()
-```
+/**
+ *	Initialize a player as the warden.
+ *	@note 				This automatically gives the player the warden menu
+ *
+ *	@noreturn
+*/
+public native void WardenSet();
 
-Initialize a player as the warden
-```c
-void WardenSet()
-```
+/**
+ *	Terminate a player as the warden.
+ *
+ *	@noreturn
+*/
+public native void WardenUnset();
 
-Terminate a player from warden
-```c
-void WardenUnset()
-```
+/**
+ *	Give a player the warden menu.
+ *
+ *	@noreturn
+*/
+public native void WardenMenu();
 
-Completely strip a player from all items
-```c
-void PreEquip()
-```
+/**
+ *	Allow a player to climb walls upon hitting them.
+ *
+ *	@param weapon 		Weapon the client is using to attack.
+ *	@param upwardvel	Velocity to send the client (in hammer units).
+ *	@param health 		Health to take from the client.
+ *	@param attackdelay 	Delay the player's next attack.
+ *
+ *	@noreturn
+*/
+public native void ClimbWall( const int weapon, const float upwardvel, const float health, const bool attackdelay );
 
-Initialize a player as the HHHJr
-```c
-void MakeHorsemann()
-```
+/**
+ *	Have the player vote to fire the Current Warden.
+ *
+ *	@noreturn
+*/
+public native void AttemptFireWarden();
 
-Terminate a player from being the HHHJr
-```c
-void UnHorsemann()
-```
+/**
+ *	Mark a player as a rebel.
+ *
+ *	@noreturn
+*/
+public native void MarkRebel();
 
-Teleport a player to either a warday or freeday position
-```c
-void TeleportToPosition(const int location)
-```
-
-Give a player the last request menu
-```c
-void ListLRS()
-```
-
-Set a player's custom model
-```c
-void SetCustomModel(const char[] model)
-```
-
-Give a player the warden menu
-```c
-void WardenMenu()
-```
-
-Do a wall climb
-```c
-void ClimbWall(const int weapon, const float upwardvel, const float health, const bool attackdelay)
-```
-
-Vote to fire the Warden
-```c
-void AttemptFireWarden()
+/**
+ *	Clear a player's rebel status.
+ *
+ *	@noreturn
+*/
+public native void ClearRebel();
 ```

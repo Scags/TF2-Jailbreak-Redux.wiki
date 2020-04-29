@@ -15,10 +15,7 @@
 # [Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests) #
 ### [Already Included](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#already-included) ###
 ### [Step By Step Last Requests](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests#step-by-step-last-requests) ###
-# [Player (player.inc](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Player-Methodmap) #
-# [GameMode (gamemode.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/GameMode-Methodmap) #
-# [Hooks (hook.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Hooks-hook-inc) #
-### [Functional](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#functional) ###
-### [Player](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#player) ###
-### [GameMode](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Natives#gamemode) ###
-# [Forwards](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Forwards) #
+# [Player (player.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Player-(player.inc)) #
+# [GameMode (gamemode.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/GameMode-(gamemode.inc)) #
+# [Hooks (hook.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Hooks-(hook-inc)) #
+# [Last Requests (lastrequest.inc)](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Hooks-(hook-inc)) #

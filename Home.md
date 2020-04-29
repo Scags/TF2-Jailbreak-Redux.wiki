@@ -12,10 +12,4 @@
 
 ## [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
 
-## [Player Methodmap](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Player-Methodmap) ##
-
-## [GameMode Methodmap](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/GameMode-Methodmap) ##
-
-## [Natives](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Natives) ##
-
-## [Forwards](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Forwards) ##
+## [API](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/API) ##

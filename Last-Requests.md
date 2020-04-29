@@ -45,8 +45,6 @@ public void OnLibraryAdded(const char[] name)
 
 public void InitSubPlugin()
 {
-	gamemode = new JBGameMode();
-
 	// This initial function creates an LR if and only if it exists in the config
 	// Last requests don't *require* a config entry, and if you don't need one, then use LastRequest.Create()
 	g_LR = LastRequest.CreateFromConfig("My Custom LR");

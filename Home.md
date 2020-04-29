@@ -10,6 +10,6 @@
 
 ## [ConVars](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/ConVars) ##
 
-## [Last Requests](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
+## [Last Request Design](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/Last-Requests) ##
 
 ## [API](https://github.com/Ragenewb/TF2-Jailbreak-Redux/wiki/API) ##

@@ -1,5 +1,3 @@
-# JailFighter #
-
 ### The Technical Stuff ###
 Every client index is assigned a StringMap `OnClientConnected()`. Every property in the methodmap gets and sets to this individual StringMap, which happens to be exposed as a Native (`JBPlayer.hMap`). Every key set to the StringMap is accessible by any plugin that #includes TF2Jail Redux.
 
@@ -7,21 +5,20 @@ Every client index is assigned a StringMap `OnClientConnected()`. Every property
 
 Constructor
 ```c
-JailFighter(const int ind)
+JBPlayer(const int ind)
 ```
 
 Static constructor for User ids
 ```c
-static JailFighter OfUserId(const int userid)
+static JBPlayer OfUserId(const int userid)
 ```
 
 Static constructor for the `any` tag
 ```c
-static JailFighter Of(const any thing)
+static JBPlayer Of(const any thing)
 ```
 
-Player as a client
-
+Player client index
 ```c
 int index
 ```

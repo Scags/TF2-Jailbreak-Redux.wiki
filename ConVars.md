@@ -405,3 +405,69 @@ When Warden locks, should guards lose their crits?
 - Min: 0
 - Max: 1.0
 - `sm_tf2jr_crit_on_lock`
+
+
+Enable the Rebel system?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_rebellers`
+
+
+Timer for the Rebel system, if it's enabled.
+- Default: 30
+- Min: 0
+- `sm_tf2jr_rebel_timer`
+
+
+Parse renderer colors from the "TF2Jail_RoleRenders" config?
+- Default: 1
+- Min: 0
+- Max: 1
+- `sm_tf2jr_renderer_color`
+
+
+Parse renderer particles from the "TF2Jail_RoleRenders" config?
+- Default: 1
+- Min: 0
+- Max: 1
+- `sm_tf2jr_renderer_particles`
+
+
+Distance (hu) to register players as in the area of the location target filters. (@freedayloc, @wardayloc, etc)
+- Default: 300
+- Min: 0
+- `sm_tf2jr_filter_distance`
+
+
+Hide renderer particles from players when they are cloaked?
+- Default: 1
+- Min: 0
+- Max: 1
+- `sm_tf2jr_hide_particles`
+
+
+Allow the Warden to invite players to the Guards' team?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_invite`
+
+
+Allow the Warden to toggle plugin muting?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_mute`
+
+
+If a Medic with a freeday is healing rebels, should that medic lose freeday? If so, how long must they heal said rebels?
+- Default: 2
+- Min: 0
+- `sm_tf2jr_medic_freeday`
+
+
+Time in seconds for the Freeday beam's lifetime.
+- Default: 10
+- Min: 0
+- `sm_tf2jr_freeday_beamtime`

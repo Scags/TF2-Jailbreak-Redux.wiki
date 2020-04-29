@@ -7,7 +7,7 @@ You have 2 options when creating a last request:
 - Create a fresh LR by name, latching onto one if one already exists of that name.
 - Import a last request from the config, failing if one cannot be found.
 
-```cs
+```sp
 #if defined _tf2jr_lr_included
 	#endinput
 #endif

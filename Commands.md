@@ -225,6 +225,10 @@ Reload TF2Jail Redux's config file.
 
 `sm_reloadjailcfg`
 
+Set the jail round time
+
+`sm_jtime`, 
+`sm_jt`
 
 ### Debugging Commands ###
 

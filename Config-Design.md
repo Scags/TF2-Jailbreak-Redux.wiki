@@ -64,7 +64,7 @@ Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jban
 # Last Requests (lastrequests.cfg) #
 This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
 
-LRs do *not* have to be within a config in order to work. If you wish to go about creating last requests internally, head to [this section](https://github.com/Scags/TF2-Jailbreak-Redux/wiki)
+LRs do *not* have to be within a config in order to work. If you wish to go about creating last requests internally, head to [this section](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests)
 
 ```cs
 	// This is the name that the plugin will use to sign this LR into memory

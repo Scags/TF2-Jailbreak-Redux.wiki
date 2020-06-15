@@ -10,6 +10,8 @@ Note that you must have the proper function signature in your callback function.
 
 *If using a* `LastRequest.AddHook`, *the first parameter of your function callback MUST be* `LastRequest`.
 
+This page may become outdated! You should always load up the file itself for the latest API reference.
+
 ```c#
 /**
  *	Hook a function from the core plugin and use them within another plugin.

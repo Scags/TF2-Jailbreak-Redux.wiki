@@ -1,7 +1,7 @@
 Properly preparing your configs for TF2Jail is one of the most important parts of managing your Jailbreak server. 
 
 
-# Text Node (texnodes.cfg) #
+# Text Node (textnodes.cfg) #
 The text node from the original TF2Jail is used in the exact same way in this plugin, if you are shifting from the original plugin to this one, you can simply recycle it. 
 
 

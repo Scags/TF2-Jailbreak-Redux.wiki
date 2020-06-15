@@ -1,4 +1,4 @@
-Last requests are basically the most crucial part of the Jailbreak plugin. Shown here are two ways that you can create last requests. Fortunately, hard-coding them with TF2Jail Redux has been as simplified as possible with the organization within jailhandler.sp. Alternatively, you can create your own sub-plugin and hook into forwards that you want and need that correspond to your last request.
+Last requests are basically the most crucial part of the Jailbreak plugin. Shown here are two ways that you can create last requests. Fortunately, hard-coding them with TF2Jail Redux has been made as simple as possible with the extended API it provides.
 
 # Already Included #
 TF2Jail Redux already has some last requests built into them. They can be used as a reference when creating your own lr.
@@ -143,4 +143,4 @@ public void OnPluginEnd()
 }
 ```
 
-That's all there is to it. That is a completed last request. There's so much more that you can do, though. There are several other functions included in the include files, all of which have a good grasp of gamemode, last request, warden, and backend functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable. And that's just building from within the plugin itself.
+That's all there is to it. That is a completed last request. There's so much more that you can do, though. There are several other functions included in the include files, all of which have a good grasp of gamemode, last request, warden, and backend functionality. These combined with the near countless other gameplay functions allow developers to create almost any last request imaginable.

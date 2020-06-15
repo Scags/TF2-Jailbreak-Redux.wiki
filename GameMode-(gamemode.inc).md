@@ -4,6 +4,9 @@
 JailGameMode is a methodmap that inherits from StringMap. (Almost) all of it's properties come from this StringMap. If you need to add a property to use, just use the other properties as a reference. Sub-plugins are able to latch onto the main gamemode Handle by constructing the Native methodmap JBGameMode. With this shared memory, you are able to get and set to every key in the core StringMap with ease.
 
 All gamemode methods have a JBGameMode_* counterpart, so you don't need to construct a new instance.
+
+This page may become outdated! You should always load up the file itself for the latest API reference.
+
 ### Properties ###
 
 State of the gameplay round

@@ -1,6 +1,8 @@
 ### The Technical Stuff ###
 Every client index is assigned a StringMap `OnClientConnected()`. Every property in the methodmap gets and sets to this individual StringMap, which happens to be exposed as a Native property (`JBPlayer.hMap`). Every key set to the StringMap is accessible by any plugin that #includes TF2Jail Redux.
 
+This page may become outdated! You should always load up the file itself for the latest API reference.
+
 ### Properties ###
 
 Constructor

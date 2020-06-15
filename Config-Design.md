@@ -2,11 +2,19 @@ Properly preparing your configs for TF2Jail is one of the most important parts o
 
 
 # Text Node (textnodes.cfg) #
-The text node from the original TF2Jail is used in the exact same way in this plugin, if you are shifting from the original plugin to this one, you can simply recycle it. 
+The text node from the original TF2Jail is used in the exact same way in this plugin, if you are shifting from the original plugin to this one, you can simply recycle it. The comments in the config file should be self explanatory. Essentially, this config edits the HUD text that you see during different parts of the game such as the Round Timer, Warden Notification, LR Names, and First Round Timer.
+
+Do **NOT** delete or comment out any entries of the config or change the order of the config, you will break everything.
 
 
 # Map Config (mapconfig.cfg) #
 Like the text node, the map config is almost exactly alike the original config, albeit some additions.
+
+To add a map, add it's name in entirety to a new subsection, a large swath of them are already added (thank you [Salamon and Mr. Panica](https://github.com/Scags/TF2-Jailbreak-Redux/issues/53)).
+
+There are names assigned to map entities. These names are to essentially signify to the plugin that they're special. For example, doors with the assigned name are the cell doors and buttons are either the friendly-fire button or the cell open button. Map makers should have these provided in their GameBanana post or something. If not you can use [Stripper](https://forums.alliedmods.net/showthread.php?t=39439) to dump the map and look for the names yourself. The most common names for cell names, cell buttons, and FF buttons are "cell_door", "open_cells", and "ff_toggle" respectively.
+
+Along with special names, there are teleport locations for the subset modes. When a player receives a freeday, they are teleported to the freeday assigned by the config. The warday config setup is the same as freeday, and is team based. Failure to provide any of these entries will result in no teleportation effect when called.
 
 ##### Warday ##### 
 Warday teleport locations for both teams are built into the config. For those that don't know what a warday is, it's a minigame where it's basically a team deathmatch and the prisoners receive their weapons. Failing to set up a proper warday config upon the usage of the last request would still work but prisoners would spawn in their cells while the guards would remain in armory (which is the the common spawn area for guards).
@@ -22,8 +30,12 @@ In order to get coordinates for a certain map, consult [this](https://forums.all
 # Warden Menu (wardenmenu.cfg) #
 The warden menu is set up the same way as the original TF2Jail, but it does contain the updated commands that I've added. If you've disabled one or more of the commands, you can simply delete or comment-out the line and it won't show up on the warden menu.
 
+The way it's set up, is that the entry on the left is the command that is executed when the menu entry is selected by the warden. You can basically add your own command to the warden menu, like "say Hello" or something. The entry on the right is what shows up on the warden menu. These can be changed obviously.
+
 # Role Renderers (rolerenderers.cfg) #
 Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
+
+The "Color" entry is for changing the player's color when they receive the role, in RGBA values. "Particle" is the particle effect name that can be added to a player when they receive a role. Lastly the "Offset" entry is to adjust the particle position on a player to your liking.
 
 # Weapon Blocker (weaponblocker.cfg) #
 If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
@@ -62,7 +74,7 @@ In order to use teambans, you have to set-up/own a database, and then edit datab
 Whatever you name the entry **MUST** be the same entry used in the CVar 'sm_jbans_sqldriver'.
 
 # Last Requests (lastrequests.cfg) #
-This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along.
+This is the big ticket, and things are slightly different than the original TF2Jail setup. There's a custom entry in lastrequests.cfg, so you can go there to follow along. (Note that the custom entry will not show up since it is disabled. Note that comments will disappear once VSH or PH are loaded for the first time!)
 
 LRs do *not* have to be within a config in order to work. If you wish to go about creating last requests internally, head to [this section](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Last-Requests)
 

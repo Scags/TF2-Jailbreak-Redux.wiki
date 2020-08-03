@@ -38,21 +38,66 @@ Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" 
 The "Color" entry is for changing the player's color when they receive the role, in RGBA values. "Particle" is the particle effect name that can be added to a player when they receive a role. Lastly the "Offset" entry is to adjust the particle position on a player to your liking.
 
 # Weapon Blocker (weaponblocker.cfg) #
-If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), note that you must insert weapon id's for both teams (if you are blocking weapons for both teams). When adding weapons, increment the preceding number as you go along, like such:
-```
+If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), you have access to three separate sub-gamemodes for weapon control: normal gameplay, freedays, and wardays. The "All" key adds the weapon check to every gamemode. If you are trying to block a weapon for both teams, you must insert its definition index for both teams.
+```cs
 "TF2JailRedux_WeaponBlocker"
 {
-	// These REQUIRE indexes found in https://wiki.alliedmods.net/Team_Fortress_2_Item_Definition_Indexes
-	"Red Team"
+	// Number on the right: Item definition index of what you want to block.
+	// https://wiki.alliedmods.net/Team_Fortress_2_Item_Definition_Indexes
+
+	// Number on the left: Doesn't matter what you put there, it's there for sanity.
+
+	// To block a weapon for both teams, you must put it under both teams shown below!
+	// "All" adds the indexes to each of the gamemodes. So the weapon(s) are completely blocked.
+
+	// Example setup:
+//	"Normal"
+//	{
+//		"Red"
+//		{
+//			"0"		"46"		// Bonk! Atomic Punch
+//			"1" 	"1145"		// Festive Bonk
+//		}
+//		"Blue"
+//		{
+//			"0" 	"237"		// Rocket Jumper
+//		}
+//	}
+	"Normal"
 	{
-		"0"	"44"	// Sandman
-		"1"	"1101"	// BASE Jumper
+		"Red"
+		{
+		}
+		"Blue"
+		{
+		}
 	}
-	// Unfortunately, if you need to block weapons for both teams, you have to place it under both. Them's the rules
-	"Blue Team"
+	"Freeday"
 	{
-		"0"	"44"
-		"1"	"1101"
+		"Red"
+		{
+		}
+		"Blue"
+		{
+		}
+	}
+	"Warday"
+	{
+		"Red"
+		{
+		}
+		"Blue"
+		{
+		}
+	}
+	"All"
+	{
+		"Red"
+		{
+		}
+		"Blue"
+		{
+		}
 	}
 }
 ```

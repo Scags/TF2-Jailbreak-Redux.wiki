@@ -33,9 +33,9 @@ The warden menu is set up the same way as the original TF2Jail, but it does cont
 The way it's set up, is that the entry on the left is the command that is executed when the menu entry is selected by the warden. You can basically add your own command to the warden menu, like "say Hello" or something. The entry on the right is what shows up on the warden menu. These can be changed obviously.
 
 # Role Renderers (rolerenderers.cfg) #
-Once again, setup the exact same as TF2Jail. However, there is no "Freekillers" role. (PRs welcome 🙂).
+Once again, setup the exact same as TF2Jail.
 
-The "Color" entry is for changing the player's color when they receive the role, in RGBA values. "Particle" is the particle effect name that can be added to a player when they receive a role. Lastly the "Offset" entry is to adjust the particle position on a player to your liking.
+The "Color" entry is for changing the player's color when they receive the role, in RGBA values. "Particle" is the particle effect name that can be added to a player when they receive a role. Lastly the "Offset" entry is to adjust the particle position on a player to your liking. Attachments are also supported with the "Attachment" entry.
 
 # Weapon Blocker (weaponblocker.cfg) #
 If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), you have access to three separate sub-gamemodes for weapon control: normal gameplay, freedays, and wardays. The "All" key adds the weapon check to every gamemode. If you are trying to block a weapon for both teams, you must insert its definition index for both teams.

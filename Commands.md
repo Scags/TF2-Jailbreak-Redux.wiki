@@ -112,6 +112,11 @@ Allows the Warden to toggle plugin muting.
 `sm_wmute`,
 `sm_wardenmute`
 
+Allows the Warden to reset the health of prisoners.
+
+`sm_wardenhp`,
+`sm_whp`,
+`sm_whealth`
 
 ## Admin Commands ##
 

@@ -273,25 +273,6 @@ Default number of times the basic last requests can be picked in a single map. 0
 - `sm_tf2jr_lr_default`
 
 
-
-How many kills in a row must a player get before the freekiller system activates? 0 to disable. (This does not affect gameplay, prints SourceBans information to admin consoles determined by "sm_tf2jr_admin_flag").
-
-- Default: 3
-- Max: 33
-- Min: 0
-- `sm_tf2jr_freekill`
-
-
-
-If "sm_tf2jr_freekill" is enabled, how are admins to be notified of a freekiller? 0 = Console message; 1 = Chat message.
-
-- Default: 0
-- Max: 1
-- Min: 0
-- `sm_tf2jr_freekill_message`
-
-
-
 Allow VIP's/admins to have autobalance immunity? (If autobalancing is enabled). 0 = disabled; 1 = VIPs only; 2 = Admins only"
 
 - Default: 1
@@ -471,3 +452,94 @@ Time in seconds for the Freeday beam's lifetime.
 - Default: 10
 - Min: 0
 - `sm_tf2jr_freeday_beamtime`
+
+
+If "sm_tf2jr_warden_delay" is -1, Time in seconds after the round starts to randomly select a warden.
+- Default: 0
+- Min: 0
+- `sm_tf2jr_warden_delay2`
+
+
+The amount of damage reduction for wardens against backstabs. Ex: 0 -> no change; 0.6 -> 60%; 1.0 -> 100% damage resistance.
+- Default: 0.0
+- Min: 0.0
+- Max: 1.0
+- `sm_tf2jr_warden_stab`
+
+
+If "sm_tf2jr_warden_stab" is not 0.0, how many backstabs will the damage effect protect? 0 -> infinite
+- Default: 0
+- Min: 0
+- `sm_tf2jr_warden_stabcount`
+
+
+When a player is selecting their last request, should they receive damage immunity? This will not apply to environmental damage
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_lr_select_godmode`
+
+
+When a player is selecting their last request, should they receive damage immunity? This will not apply to environmental damage
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_lr_select_godmode`
+
+
+When a warden toggles friendly-fire, should only prisoners be able to damage each other? Guards will not deal damage to each other.
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_friendlyfire_type`
+
+
+Should the warden be able to restore health for prisoners?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_warden_set_hp`
+
+
+Enable the TF2Jail Redux freekiller system?
+- Default: 0
+- Min: 0
+- Max: 1
+- `sm_tf2jr_freekillers`
+
+
+How many kills in a row must a player get before the freekiller system activates?
+- Default: 3
+- Min: 0
+- `sm_tf2jr_freekill`
+
+
+Maximum time in seconds between kills in order to increment a would-be freekiller's kill count.
+- Default: 15
+- Min: 0
+- `sm_tf2jr_freekill_time`
+
+
+When a freekiller is marked, print Sourcebans information to admins? 0 = Disable; 1 = Via Chat; 2 = Via Console; 3 = Both
+- Default: 3
+- Min: 0
+- Max: 3
+- `sm_tf2jr_freekill_message`
+
+
+When a player is marked as a freekiller, what command should be executed? Leave blank for no command. "{PLAYER}" is replaced with player ID. EX: "sm_ban {PLAYER} 30"
+- Default: ""
+- `sm_tf2jr_freekill_command`
+
+
+When a player is marked as a freekiller, how long should they be marked as such?
+- Default: 30
+- Min: 0
+- `sm_tf2jr_freekill_timer`
+
+
+If the freekiller system is enabled. Should it operate silently? Marked freekillers will not be notified of their status and only admins will receive a message.
+- Default: 30
+- Min: 0
+- Max: 1
+- `sm_tf2jr_freekill_silent`

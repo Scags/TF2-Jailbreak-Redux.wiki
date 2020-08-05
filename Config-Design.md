@@ -39,6 +39,8 @@ The "Color" entry is for changing the player's color when they receive the role,
 
 # Weapon Blocker (weaponblocker.cfg) #
 If you are using the [weaponblocker](https://github.com/Scags/TF2JailRedux-WeaponBlocker), you have access to three separate sub-gamemodes for weapon control: normal gameplay, freedays, and wardays. The "All" key adds the weapon check to every gamemode. If you are trying to block a weapon for both teams, you must insert its definition index for both teams.
+
+It should be noted that weapon checks only happen when someone spawns or is regenerated. The plugin does has no understanding of what a round's type is supposed to be until it activates. For example, the included warday LRs will regenerate the red team, triggering the weapon blocker for those players. A freeday (at least the one provided) does not regenerate players, so the only weapon management will be under "Normal" when players first spawn into the game. In short, the sub-gamemode entries merely exist for heightened customizable control and have no understanding of what the round *will* be.
 ```cs
 "TF2JailRedux_WeaponBlocker"
 {

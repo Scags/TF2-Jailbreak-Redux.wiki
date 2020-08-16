@@ -118,7 +118,7 @@ public void MyLR_OnRoundStart(LastRequest lr)
 
 public void MyLR_OnRoundEndPlayer(LastRequest lr, const JBPlayer player, Event event)
 {
-	SetEntPropFloat(player.index, Prop_Send, "m_flModelScale", 1.0);
+	SetEntPropFloat(player.index, Prop_Send, "m_flTorsoScale", 1.0);
 }
 ```
 

@@ -83,16 +83,16 @@ For this one, lets hook into whenever the LR activates, when it activates for ev
 public void LoadJBHooks()
 {
 	// The first parameter is the name of the function that you want to hook (in the enum)
-	// The second parameter is the function that will call with the former function fires
-	// For setting up the functions, consult the typeset in hooks.inc so its created properly
-	// For example, OnLRActivate is function void (LastRequest lr)
+	// The second parameter is the function that will be called when the function dictated in the first param fires
+	// For setting up the functions, consult the typeset in hooks.inc so it's created properly
+	// For example, OnLRActivate is 'function void (LastRequest lr)'
 	g_LR.AddHook(OnLRActivate, MyLR_OnLRActivate);
 	g_LR.AddHook(OnLRActivatePlayer, MyLR_OnLRActivatePlayer);
 	g_LR.AddHook(OnRoundEndPlayer, MyLR_OnRoundEndPlayer);
 
 	// Along with LastRequest.AddHook, there is global hooking, JB_Hook()
 	// The process is the same, but with doing LastRequest.AddHook, the first parameter of the
-	// function signature is ALWAYS LastRequest!
+	// a LastRequest.AddHook function signature is ALWAYS a LastRequest!
 	// Pay attention to what the comments in hooks.inc say!
 	JB_Hook(OnDownloads, MyLR_OnDownloads);
 }
@@ -122,9 +122,9 @@ public void MyLR_OnRoundEndPlayer(LastRequest lr, const JBPlayer player, Event e
 }
 ```
 
-It's advised to clean up your last request. When the plugin that uses an LR's logic is unloaded, it becomes a "dead" or logic-less LR. That's why there is `LastRequest.Destroy()`. Also, do NOT `delete` an LR handle, you must use `Destroy()`.
+It's advised to clean up your last request. When the plugin that uses an LR's logic is unloaded, it becomes a "dead" or logic-less LR. That's why there is `LastRequest.Destroy()`. Also, do NOT `delete` an LR handle, you must use `Destroy()`. SourceMod does not allow plugins to free handles that they do not own. Technically, TF2Jail_Redux owns your Last Request handle(s), so you HAVE to use `Destroy()` in order to get rid of it.
 
-LR destruction should happen both `OnPluginEnd()` and `OnLibraryRemoved()`. Don't forget to set the LR to null, too, since `Destroy()` doesn't set the reference.
+LR destruction should happen both `OnPluginEnd()` and `OnLibraryRemoved()`. Don't forget to set the handle to null, too, since `Destroy()` doesn't set the reference.
 
 ```cs
 public void OnLibraryRemoved(const char[] name)

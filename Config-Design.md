@@ -135,7 +135,7 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 		// You can look at the other LR config entries to see how they work
 		// with the optional entries
 
-		// Name that will show up on the menu, translations are supported!
+		// Name that will show up on the menu and HUD, you are free to change any of the provided names from BaseLRs
 		"name"		"My Custom LR"
 
 		// Description seen in the !listlrs command
@@ -272,6 +272,8 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 		// Alternatively, LRs can set internal gamemode properties through this manner
 		// This is mainly geared towards developers who need to change something special
 		// Most properties are binded to a previous command above, so you shouldn't need to worry about this in most cases
+		// Note that KeyValues entries can change cases. e.g. "Name" -> "name", so it's recommended, 
+		// if you're creating custom gamemode properties, to follow the internal naming conventions
 		"Properties"
 		{
 			"bIgnoreRebels"		"0"
@@ -298,7 +300,7 @@ LRs do *not* have to be within a config in order to work. If you wish to go abou
 
 These 2 aren't included in your lastrequests.cfg until you load them into your server. Mentioned above, last request sub-plugins can created and export custom config entries into the config (Note that this will remove any comments in the config!). This behavior is similar to how ConVars are created.
 
-There are 2 reason why VSH and PH do this: 1 is to showcase how it works for developers, the other is because there are a lot of custom config entries. These entries replaced the ConVars from before, so if you still have those files you can delete them as they aren't used anymore.
+There are 2 reason why VSH and PH do this: 1 is to showcase how it works for developers, the other reason is because there are a lot of custom config entries. These entries replaced the ConVars from before, so if you still have those files you can delete them as they aren't used anymore.
 
 I'll explain the prophunt config first:
 ```cs

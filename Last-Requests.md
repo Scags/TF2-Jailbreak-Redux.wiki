@@ -1,4 +1,4 @@
-Last requests are basically the most crucial part of the Jailbreak plugin. Shown here are two ways that you can create last requests. Fortunately, hard-coding them with TF2Jail Redux has been made as simple as possible with the extended API it provides.
+For last requests, you have to option of creating them via config, creating them via plugin, or creating them via plugin with config support. It's advised to create them using the latter method. This is what will be explained below. Fortunately, hard-coding them within TF2Jail Redux has been made as simple as possible with the extended API it provides.
 
 # Already Included #
 TF2Jail Redux already has some last requests built into them. They can be used as a reference when creating your own lr.
@@ -77,7 +77,7 @@ Now let's go over function hooks.
 
 You saw `LoadHooks()`, right? This is where `g_LR` is going to hook into the functions that we want. Consult hooks.inc for a list of all of the functions that you can hook into.
 
-For this one, lets hook into whenever the LR activates, when it activates for every player, and when the round ends.
+For this one, lets hook into whenever the LR activates, when it activates for every player, and when the round ends for every player.
 
 ```cs
 public void LoadJBHooks()

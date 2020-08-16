@@ -5,7 +5,7 @@
 With update 1.4, map config has been extended to support custom target filters. You know these: '@aim', '@me', '@all', etc. Let's go through quick rundown of what they are and what you can do. Otherwise, if you know exactly what these are and are wetting yourself with excitement, grab a bottle and scroll down to [Setup](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Custom-Target-Filters#setup).
 
 # Rundown #
-Target filters or command filters, are strings/words that you can use with generic commands to target a certain set of players. A couple of examples are '@red', '@blue', AND even the [extra ones](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/General-Overview#cool-stuff) included in TF2JR. Now, this ability is expanded to practically whatever you please.
+Target filters or command filters, are strings/words that you can use with generic commands to target a certain set of players. A couple of examples are '@red', '@blue', AND even the extra ones included in TF2JR. Now, this ability is expanded to practically whatever you please.
 
 Now, why do you need these? Well, you'll be able to access players that are in a certain location on a map. For example, you might have a minigame that people can exploit and get stuck in or something (looking at you *insert overplayed jailbreak map here*). So instead of having to go into spectate and fly over and slay all those cucks in there, you can just "/slay @loserslocation" and voila, you game-ended a bunch of exploiters without having to move your mouse.
 

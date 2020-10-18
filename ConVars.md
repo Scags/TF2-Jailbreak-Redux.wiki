@@ -480,13 +480,6 @@ When a player is selecting their last request, should they receive damage immuni
 - `sm_tf2jr_lr_select_godmode`
 
 
-When a player is selecting their last request, should they receive damage immunity? This will not apply to environmental damage
-- Default: 0
-- Min: 0
-- Max: 1
-- `sm_tf2jr_lr_select_godmode`
-
-
 When a warden toggles friendly-fire, should only prisoners be able to damage each other? Guards will not deal damage to each other.
 - Default: 0
 - Min: 0
@@ -539,7 +532,7 @@ When a player is marked as a freekiller, how long should they be marked as such?
 
 
 If the freekiller system is enabled. Should it operate silently? Marked freekillers will not be notified of their status and only admins will receive a message.
-- Default: 30
+- Default: 0
 - Min: 0
 - Max: 1
 - `sm_tf2jr_freekill_silent`

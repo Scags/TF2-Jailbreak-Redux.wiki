@@ -30,3 +30,5 @@ The Prophunt sub-plugin doesn't have as many dependencies as the VSH one, but st
 In order to be able to use teambans, you must edit your databases.cfg, this can be found in the [Config Design](https://github.com/Scags/TF2-Jailbreak-Redux/wiki/Config-Design) subsection. Be sure to edit the CVars to set the proper database entry.
 
 Reminder that this teambans plugin **is strictly SQL and does not use cookies**.
+
+**Do not forget to change `sm_jbans_sqldriver` if you are using a non-default database**
